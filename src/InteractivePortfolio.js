@@ -14,6 +14,7 @@ import InterestsSection from './components/sections/InterestsSection';
 import SkillsSection from './components/sections/SkillsSection';
 import ExperienceSection from './components/sections/ExperienceSection';
 import ContactSection from './components/sections/ContactSection';
+import OutreachBuildsSection from './components/sections/OutreachBuildsSection';
 
 // Chat components
 import { ChatButton, ChatAssistant } from './components/chat/ChatComponents';
@@ -55,6 +56,8 @@ const PortfolioContent = () => {
 				return <ExperienceSection />;
 			case 'contact':
 				return <ContactSection />;
+			case 'outreach-builds':
+				return <OutreachBuildsSection />;
 			default:
 				return <IntroSection />;
 		}

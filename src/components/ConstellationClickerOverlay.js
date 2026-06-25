@@ -222,7 +222,7 @@ const ConstellationClickerOverlay = () => {
 				});
 				// Initialize ref so existing unlocks don't re-trigger the focus overlay
 				prevUnlockedRef.current = new Set(unlocked);
-				if (parsed.gameStarted) { setShowGameUI(true); setShowTip(false); }
+				if (parsed.gameStarted) { setShowTip(false); }
 			} catch (error) {
 				console.error('Failed to load game data:', error);
 			}
@@ -579,7 +579,7 @@ const ConstellationClickerOverlay = () => {
 
 			{/* ── Toast tip (intro only) ── */}
 			{showTip && !gameData.gameStarted && activeSection === 'intro' && (
-				<div className="fixed bottom-6 left-6 z-40 pointer-events-none">
+				<div className="hidden md:block fixed bottom-6 left-6 z-40 pointer-events-none">
 					<div className="bg-gradient-to-r from-purple-600/95 to-blue-600/95 backdrop-blur-sm rounded-md px-3 py-2 shadow-lg border border-white/30 animate-pulse max-w-64">
 						<div className="text-white flex items-center gap-2">
 							<Zap className="w-4 h-4 flex-shrink-0" />
@@ -596,7 +596,7 @@ const ConstellationClickerOverlay = () => {
 			{gameData.gameStarted && (
 				<button
 					onClick={() => setShowGameUI(p => !p)}
-					className="fixed top-4 right-4 z-40 bg-gradient-to-r from-purple-500/80 to-blue-500/80 backdrop-blur-md rounded-full p-2.5 sm:p-3 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-110 border border-white/30 game-ui"
+					className="hidden md:flex fixed top-4 right-4 z-40 bg-gradient-to-r from-purple-500/80 to-blue-500/80 backdrop-blur-md rounded-full p-2.5 sm:p-3 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-110 border border-white/30 game-ui"
 				>
 					<Trophy className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
 				</button>
@@ -604,7 +604,7 @@ const ConstellationClickerOverlay = () => {
 
 			{/* ── Game UI panel ── */}
 			{showGameUI && gameData.gameStarted && (
-				<div className="fixed top-4 left-2 sm:left-4 z-40 space-y-3 game-ui max-h-[calc(100vh-2rem)] overflow-y-auto pb-4"
+				<div className="hidden md:block fixed top-4 left-2 sm:left-4 z-40 space-y-3 game-ui max-h-[calc(100vh-2rem)] overflow-y-auto pb-4"
 					style={{ width: 'min(18rem, calc(100vw - 1rem))' }}>
 
 					{/* Progress */}
