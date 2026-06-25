@@ -1,5 +1,6 @@
 // src/context/PortfolioContext.js
 import { createContext, useState, useRef, useEffect, useContext } from 'react';
+import { track } from '@vercel/analytics';
 import geminiServiceInstance from '../services/GeminiService';
 
 // Create context
@@ -9,8 +10,15 @@ const PortfolioContext = createContext();
 export const usePortfolio = () => useContext(PortfolioContext);
 
 export const PortfolioProvider = ({ children }) => {
+	// Read initial section from URL hash (e.g. /#projects)
+	const getInitialSection = () => {
+		const hash = window.location.hash.replace('#', '');
+		const valid = ['intro', 'projects', 'vr-projects', 'skills', 'experience', 'interests', 'contact', 'outreach-builds'];
+		return valid.includes(hash) ? hash : 'intro';
+	};
+
 	// Section state
-	const [activeSection, setActiveSection] = useState('intro');
+	const [activeSection, setActiveSection] = useState(getInitialSection);
 	const [isAnimating, setIsAnimating] = useState(false);
 	const [selectedProject, setSelectedProject] = useState(null);
 	const [selectedVRProject, setSelectedVRProject] = useState(null);
@@ -51,22 +59,17 @@ export const PortfolioProvider = ({ children }) => {
 
 	// Handle section changes with animation
 	const changeSection = (section) => {
-		console.log(`🔄 changeSection called with: ${section} (current: ${activeSection})`);
+		if (isAnimating || section === activeSection) return;
 
-		if (isAnimating || section === activeSection) {
-			console.log(`⚠️ Navigation blocked - isAnimating: ${isAnimating}, same section: ${section === activeSection}`);
-			return;
-		}
-
-		console.log(`✅ Starting navigation to: ${section}`);
 		setIsAnimating(true);
 		setTimeout(() => {
-			console.log(`🎯 Setting active section to: ${section}`);
 			setActiveSection(section);
 			setSelectedProject(null);
 			setSelectedVRProject(null);
 			setIsAnimating(false);
-			console.log(`✨ Navigation completed to: ${section}`);
+			// Update URL hash and track the section view
+			window.history.pushState(null, '', `#${section}`);
+			track('section_viewed', { section });
 		}, 800);
 	};
 
