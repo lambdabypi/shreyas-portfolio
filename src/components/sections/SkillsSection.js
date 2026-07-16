@@ -62,7 +62,7 @@ const CategorySkills = ({ category }) => {
 				</div>
 			</div>
 
-			{/* Skills card — colored left border accent */}
+			{/* Skills card - colored left border accent */}
 			<div className={`relative rounded-xl bg-white/5 border border-white/10 p-4 flex-1 overflow-hidden`}>
 				{/* Subtle top-edge glow matching category color */}
 				<div className={`absolute top-0 left-0 right-0 h-px bg-gradient-to-r ${colorClass} opacity-60`} />

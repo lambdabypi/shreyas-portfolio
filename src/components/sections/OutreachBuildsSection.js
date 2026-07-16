@@ -108,7 +108,7 @@ const OutreachBuildCard = ({ build, onClick }) => {
 			<div className="h-44 flex items-center justify-center p-4 border-b border-white/10 relative overflow-hidden">
 				<div className={`absolute inset-0 bg-gradient-to-br ${cfg.gradient} ${cfg.hoverGradient} transition-all duration-300`} />
 
-				{/* Built for badge — top-left, most prominent element */}
+				{/* Built for badge - top-left, most prominent element */}
 				<div className="absolute top-2 left-2 z-10">
 					<a
 						href={build.builtForUrl}
@@ -122,7 +122,7 @@ const OutreachBuildCard = ({ build, onClick }) => {
 					</a>
 				</div>
 
-				{/* Status badges — top-right */}
+				{/* Status badges - top-right */}
 				<div className="absolute top-2 right-2 z-10 flex flex-col items-end gap-1">
 					{build.loomUrl && (
 						<span className="bg-purple-500/80 text-white text-xs px-2 py-0.5 rounded-full font-medium">
@@ -192,7 +192,7 @@ const OutreachBuildDetail = ({ build, onBack }) => {
 							</div>
 						</div>
 
-						{/* Built for — hero element in detail */}
+						{/* Built for - hero element in detail */}
 						<a
 							href={build.builtForUrl}
 							target="_blank"
@@ -223,7 +223,7 @@ const OutreachBuildDetail = ({ build, onBack }) => {
 								</a>
 							) : (
 								<span className="flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-white/30 cursor-default italic">
-									GitHub — coming soon
+									GitHub - coming soon
 								</span>
 							)}
 							{build.loomUrl ? (
@@ -237,7 +237,7 @@ const OutreachBuildDetail = ({ build, onBack }) => {
 								</a>
 							) : (
 								<span className="flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-white/30 cursor-default italic">
-									Loom — coming soon
+									Loom - coming soon
 								</span>
 							)}
 						</div>
@@ -282,7 +282,7 @@ const OutreachBuildsSection = () => {
 			<div className="w-full max-w-4xl bg-transparent backdrop-blur-lg rounded-lg shadow-lg flex flex-col border border-white/30">
 				<GlassHeader
 					title="Outreach Builds"
-					subtitle="I treat job searching like an engineering problem. For each target company, I build a working prototype that mirrors their core product — then reach out directly to the founder or CTO. Each project lives in its own repo with a README written for that company's team."
+					subtitle="I treat job searching like an engineering problem. For each target company, I build a working prototype that mirrors their core product - then reach out directly to the founder or CTO. Each project lives in its own repo with a README written for that company's team."
 				/>
 
 				<div className="p-6 overflow-y-auto max-h-[70vh] glass-scrollbar" style={{ maxHeight: 'min(70vh, 70dvh)' }}>

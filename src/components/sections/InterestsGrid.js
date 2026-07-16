@@ -117,7 +117,7 @@ const DetailPanel = ({ interest, onClose }) => {
 										/>
 									</AnimatePresence>
 
-									{/* Prev / Next arrows — only if > 1 image */}
+									{/* Prev / Next arrows - only if > 1 image */}
 									{images.length > 1 && (
 										<>
 											<button className="media-arrow media-arrow--l" onClick={prev}>‹</button>
@@ -136,7 +136,7 @@ const DetailPanel = ({ interest, onClose }) => {
 									)}
 								</div>
 
-								{/* Thumbnail strip — only when > 1 image */}
+								{/* Thumbnail strip - only when > 1 image */}
 								{images.length > 1 && (
 									<div className="media-strip">
 										{images.map((img, i) => (

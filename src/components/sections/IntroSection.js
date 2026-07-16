@@ -5,18 +5,18 @@ import GlitchEffects from '../effects/GlitchText';
 import { GithubIcon, LinkedInIcon, MailIcon, DownloadIcon, ArrowRightIcon } from '../icons';
 
 const NAV_SECTIONS = [
-	{ section: 'projects',    icon: '🚀', label: 'Projects',    desc: 'Things I\'ve shipped' },
+	{ section: 'projects', icon: '🚀', label: 'Projects', desc: 'Things I\'ve shipped' },
 	{ section: 'vr-projects', icon: '🥽', label: 'VR Projects', desc: 'Immersive builds' },
-	{ section: 'interests',   icon: '❤️', label: 'Interests',   desc: 'What I\'m into' },
-	{ section: 'skills',      icon: '⚡', label: 'Skills',      desc: 'My toolkit' },
-	{ section: 'experience',  icon: '💼', label: 'Experience',  desc: 'Where I\'ve worked' },
-	{ section: 'contact',     icon: '✉️', label: 'Contact',     desc: 'Say hello' },
+	{ section: 'interests', icon: '❤️', label: 'Interests', desc: 'What I\'m into' },
+	{ section: 'skills', icon: '⚡', label: 'Skills', desc: 'My toolkit' },
+	{ section: 'experience', icon: '💼', label: 'Experience', desc: 'Where I\'ve worked' },
+	{ section: 'contact', icon: '✉️', label: 'Contact', desc: 'Say hello' },
 ];
 
 const MINIQUEST_METRICS = [
-	{ label: 'Agents',      value: '6' },
-	{ label: 'Latency',     value: '~4s' },
-	{ label: 'Cache hits',  value: '90%+' },
+	{ label: 'Agents', value: '6' },
+	{ label: 'Latency', value: '~4s' },
+	{ label: 'Cache hits', value: '90%+' },
 ];
 
 const IntroSection = () => {
@@ -101,7 +101,7 @@ const IntroSection = () => {
 
 					{/* Metrics + action */}
 					<div className="flex items-center gap-3 flex-shrink-0">
-						{/* Metrics — hidden on very small screens */}
+						{/* Metrics - hidden on very small screens */}
 						<div className="hidden sm:flex items-center gap-3">
 							{MINIQUEST_METRICS.map(({ label, value }) => (
 								<div key={label} className="text-center">

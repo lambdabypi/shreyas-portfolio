@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Banking Intelligence Command — Benchmark Report</title>
+    <title>Banking Intelligence Command - Benchmark Report</title>
     <style>
         * {
             box-sizing: border-box;
@@ -402,7 +402,7 @@
 <body>
     <div class="container">
         <div class="report-header">
-            <h1 class="report-title">Banking Intelligence Command — Benchmark Report</h1>
+            <h1 class="report-title">Banking Intelligence Command - Benchmark Report</h1>
             <div class="report-meta">
                 <div class="meta-item">
                     <strong>Period:</strong> 9/1/2025 to 10/1/2025
@@ -660,14 +660,14 @@
         
             <div class="report-section" data-section="backendRules">
                 <h2 class="section-title">
-                    Appendix — Backend Rules, Triggers & Scoring
+                    Appendix - Backend Rules, Triggers & Scoring
                     <button class="section-toggle" onclick="toggleSection('backendRules')" aria-label="Toggle section">
                         <span class="toggle-icon">−</span>
                     </button>
                 </h2>
                 <div class="section-content" id="content-backendRules">
                     <div class="section-text">
-                        Banking Intelligence Appendix — Backend Rules, Triggers & Scoring</p><p>This appendix outlines the core backend rules, triggers, and scoring mechanisms designed to drive intelligent, personalized banking actions.</p><p>### Feature Definitions<br>-   `average_monthly_income`: Calculated as the mean of all credited transactions categorized as income over the last 90 days, annualized.<br>-   `current_account_balance`: Real-time primary checking account balance.<br>-   `credit_utilization_ratio`: (Total outstanding credit card balance / Total credit limit) for all active credit lines.<br>-   `num_failed_transactions_30d`: Count of all debit transactions (e.g., direct debits, card payments) that failed due to insufficient funds within the last 30 days.<br>-   `time_since_last_login_days`: Number of days since the customer's last successful login to any digital banking channel (web, mobile).<br>-   `direct_deposit_flag`: Boolean indicating presence of recurring direct deposits in the last 60 days.</p><p>### Example Rules (JSON-like)<br>```json<br>{<br>  "example_rule": {<br>    "if": "condition",<br>    "then": ["action1", "action2"]<br>  }<br>}<br>```</p><p>### Scoring Sketch<br>-   **propensity_credit_card_offer**: `sigmoid(0.6 * (average_monthly_income / 5000) - 0.7 * credit_utilization_ratio + 0.3 * (current_account_balance / 1000) - 0.5 * has_existing_credit_card)`<br>    -   This score estimates the likelihood of a customer accepting a credit card offer, factoring in income, current credit usage, and existing liquidity.<br>-   **churn_risk_score**: `sigmoid(0.4 * num_failed_transactions_30d + 0.3 * (time_since_last_login_days / 30) - 0.2 * direct_deposit_flag)`<br>    -   This score quantifies the risk of customer attrition, considering recent liquidity issues, digital engagement, and core relationship indicators.</p><p>### Next-Best-Action (Priority Stack)<br>1.  Default action — placeholder.
+                        Banking Intelligence Appendix - Backend Rules, Triggers & Scoring</p><p>This appendix outlines the core backend rules, triggers, and scoring mechanisms designed to drive intelligent, personalized banking actions.</p><p>### Feature Definitions<br>-   `average_monthly_income`: Calculated as the mean of all credited transactions categorized as income over the last 90 days, annualized.<br>-   `current_account_balance`: Real-time primary checking account balance.<br>-   `credit_utilization_ratio`: (Total outstanding credit card balance / Total credit limit) for all active credit lines.<br>-   `num_failed_transactions_30d`: Count of all debit transactions (e.g., direct debits, card payments) that failed due to insufficient funds within the last 30 days.<br>-   `time_since_last_login_days`: Number of days since the customer's last successful login to any digital banking channel (web, mobile).<br>-   `direct_deposit_flag`: Boolean indicating presence of recurring direct deposits in the last 60 days.</p><p>### Example Rules (JSON-like)<br>```json<br>{<br>  "example_rule": {<br>    "if": "condition",<br>    "then": ["action1", "action2"]<br>  }<br>}<br>```</p><p>### Scoring Sketch<br>-   **propensity_credit_card_offer**: `sigmoid(0.6 * (average_monthly_income / 5000) - 0.7 * credit_utilization_ratio + 0.3 * (current_account_balance / 1000) - 0.5 * has_existing_credit_card)`<br>    -   This score estimates the likelihood of a customer accepting a credit card offer, factoring in income, current credit usage, and existing liquidity.<br>-   **churn_risk_score**: `sigmoid(0.4 * num_failed_transactions_30d + 0.3 * (time_since_last_login_days / 30) - 0.2 * direct_deposit_flag)`<br>    -   This score quantifies the risk of customer attrition, considering recent liquidity issues, digital engagement, and core relationship indicators.</p><p>### Next-Best-Action (Priority Stack)<br>1.  Default action - placeholder.
                     </div>
                     
                 </div>

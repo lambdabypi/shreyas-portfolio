@@ -90,7 +90,7 @@ export const GlassNavigation = () => {
 
 	return (
 		<>
-			{/* ── Peek indicator — shown when navbar is hidden ── */}
+			{/* ── Peek indicator - shown when navbar is hidden ── */}
 			{!visible && (
 				<button
 					className="fixed bottom-0 left-1/2 -translate-x-1/2 z-50 flex flex-col items-center pb-1 pt-2 px-6 group"

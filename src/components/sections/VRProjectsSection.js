@@ -147,7 +147,7 @@ const VRProjectIcon = ({ id }) => {
 			return (
 				<svg viewBox="0 0 64 64" className="w-16 h-16" fill="none">
 					<circle cx="32" cy="32" r="28" fill="url(#mr-bg)" opacity="0.12" />
-					{/* Reality scan frame — corner brackets */}
+					{/* Reality scan frame - corner brackets */}
 					<path d="M10 20 L10 10 L20 10" stroke="url(#mr-bracket)" strokeWidth="2.5" strokeLinecap="round" />
 					<path d="M44 10 L54 10 L54 20" stroke="url(#mr-bracket)" strokeWidth="2.5" strokeLinecap="round" />
 					<path d="M10 44 L10 54 L20 54" stroke="url(#mr-bracket)" strokeWidth="2.5" strokeLinecap="round" />

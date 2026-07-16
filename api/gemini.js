@@ -52,12 +52,12 @@ CURRENT WORK:
 - Previous: Machine Learning Engineer at Chipmonk Technologies, Bangalore (Sept 2022–Aug 2023).
 
 KEY PROJECTS:
-1. MiniQuest: AI Adventure Planner — Production platform: 6-agent LangGraph pipeline (LocationParser→IntentParser→VenueScout→TavilyResearch→RoutingAgent→AdventureCreator), ~4s warm-cache latency (90%+ hit rate), RAG via ChromaDB, deployed on GCP Cloud Run.
-2. ATLAS: Clinical Decision Support — Full-stack Next.js/React platform with Google Gemini for diagnosis assistance. Live at atlas-clinical.vercel.app.
-3. Medical Multi-Agent Framework — Fine-tuned Phi 3.5 Mini via Unsloth, 92% alignment with healthcare expertise.
-4. Multimodal Video Ad Classifier — 81.43% human-coder agreement on 150 video ads using Python/TensorFlow/OpenCV.
-5. ML-based Glioma Classification — 99% accuracy on 862 patient records using k-NN and Naive Bayes.
-6. MENTOR Email Generator — React tool helping students craft cold-emails to professors.
+1. MiniQuest: AI Adventure Planner - Production platform: 6-agent LangGraph pipeline (LocationParser→IntentParser→VenueScout→TavilyResearch→RoutingAgent→AdventureCreator), ~4s warm-cache latency (90%+ hit rate), RAG via ChromaDB, deployed on GCP Cloud Run.
+2. ATLAS: Clinical Decision Support - Full-stack Next.js/React platform with Google Gemini for diagnosis assistance. Live at atlas-clinical.vercel.app.
+3. Medical Multi-Agent Framework - Fine-tuned Phi 3.5 Mini via Unsloth, 92% alignment with healthcare expertise.
+4. Multimodal Video Ad Classifier - 81.43% human-coder agreement on 150 video ads using Python/TensorFlow/OpenCV.
+5. ML-based Glioma Classification - 99% accuracy on 862 patient records using k-NN and Naive Bayes.
+6. MENTOR Email Generator - React tool helping students craft cold-emails to professors.
 
 SKILLS (top): Python 95%, SQL 90%, FastAPI 90%, LangGraph/LangChain 87%, Machine Learning 90%, PostgreSQL 88%, Docker 85%, React 82%, NLP 85%.
 

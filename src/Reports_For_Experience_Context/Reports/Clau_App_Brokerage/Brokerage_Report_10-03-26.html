@@ -758,8 +758,8 @@
 		<!-- Header -->
 		<div class="report-header">
 			<div class="eyebrow">Internal Report · March 2026</div>
-			<h1 class="report-title">CLAU App — Brokerage Infrastructure<br>Partner Evaluation</h1>
-			<p class="report-desc">Our platform acts as a thin orchestration bridge — we connect users' bank accounts
+			<h1 class="report-title">CLAU App - Brokerage Infrastructure<br>Partner Evaluation</h1>
+			<p class="report-desc">Our platform acts as a thin orchestration bridge - we connect users' bank accounts
 				via Plaid and execute stock and crypto trades via a brokerage API. KYC, custody, and compliance remain
 				entirely with the broker. This report evaluates our infrastructure options across both a stakeholder
 				overview and a full technical analysis, and documents our current implementation status.</p>
@@ -770,11 +770,11 @@
 			<div class="state-banner-icon">🔍</div>
 			<div class="state-banner-body">
 				<div class="label">Current Implementation Status</div>
-				<h3>Alpaca Trading API — Static Key (Paper Trading)</h3>
+				<h3>Alpaca Trading API - Static Key (Paper Trading)</h3>
 				<p>The app currently uses a <strong>single hardcoded Alpaca API key pair</strong> stored in <code
 						style="font-size:12px;background:#f1f5f9;padding:1px 5px;border-radius:4px">local.properties</code>
 					via BuildConfig. All users share one paper trading account. The API is used exclusively for
-					<strong>market data</strong> (stock bars, crypto quotes, asset lists) — no per-user order placement
+					<strong>market data</strong> (stock bars, crypto quotes, asset lists) - no per-user order placement
 					exists yet. Migrating to <strong>Alpaca Connect (OAuth)</strong> is the next step to enable real
 					per-user trading.</p>
 			</div>
@@ -817,7 +817,7 @@
 						<div class="sub">portfolio display</div>
 					</div>
 				</div>
-				<p>We never hold user funds, clear trades, or perform KYC. Our compliance burden is effectively zero —
+				<p>We never hold user funds, clear trades, or perform KYC. Our compliance burden is effectively zero -
 					Alpaca handles all of it. Users create their own Alpaca account, authorize our app via OAuth 2.0,
 					and we receive scoped tokens to trade and read data on their behalf.</p>
 			</div>
@@ -870,7 +870,7 @@
 
 			<!-- Alpaca Connect cost breakdown -->
 			<div class="card">
-				<div class="card-title">Alpaca Connect — Detailed Cost Breakdown</div>
+				<div class="card-title">Alpaca Connect - Detailed Cost Breakdown</div>
 				<div class="card-sub">What we pay vs. what users pay when we migrate to OAuth-based per-user trading
 				</div>
 				<div class="cost-grid">
@@ -901,7 +901,7 @@
 					</div>
 				</div>
 				<div class="note-box">📋 <strong>Alpaca Connect vs Broker API:</strong> Connect (OAuth) is free and the
-					right choice for our stage. The Broker API — where we manage accounts on users' behalf — costs
+					right choice for our stage. The Broker API - where we manage accounts on users' behalf - costs
 					$500–$2,000+/mo in platform fees plus $5–$15 per active user account. That model is premature until
 					we have significant user volume and funding.</div>
 			</div>
@@ -942,7 +942,7 @@
 					next step is migrating to <strong>Alpaca Connect (OAuth)</strong> to enable real per-user trading.
 					This is free, handles KYC for us, has a first-party Plaid integration, and supports stocks and
 					crypto under one API.</p>
-				<p>As we scale, <strong>SnapTrade</strong> becomes worth revisiting — it would let users connect
+				<p>As we scale, <strong>SnapTrade</strong> becomes worth revisiting - it would let users connect
 					accounts they already have at Fidelity, Schwab, or Robinhood, removing the friction of creating a
 					new Alpaca account. Treat that as a Phase 2 decision once we have onboarding drop-off data.</p>
 			</div>
@@ -970,7 +970,7 @@
 				</ul>
 				<div class="info-box">Our current Alpaca implementation uses a static API key (single paper trading
 					account). The immediate next step is migrating to Alpaca Connect (OAuth) to enable real per-user
-					accounts and trading. Apply for OAuth app access at alpaca.markets before beginning implementation —
+					accounts and trading. Apply for OAuth app access at alpaca.markets before beginning implementation -
 					approval is required before production use.</div>
 			</div>
 
@@ -978,16 +978,16 @@
 				<h2>Current Implementation Audit</h2>
 				<p>The following files currently handle Alpaca integration in the app:</p>
 				<ul>
-					<li><span class="code-tag">AlpacaConfig.kt</span> — Static key pair via BuildConfig from <span
+					<li><span class="code-tag">AlpacaConfig.kt</span> - Static key pair via BuildConfig from <span
 							class="code-tag">local.properties</span>. Used as auth headers on all requests. Contains
 						stock and crypto symbol lists for market data fetching.</li>
-					<li><span class="code-tag">AlpacaClient.kt</span> — Retrofit client using static key headers. Will
+					<li><span class="code-tag">AlpacaClient.kt</span> - Retrofit client using static key headers. Will
 						need to be updated to accept per-user Bearer tokens from OAuth.</li>
-					<li><span class="code-tag">AlpacaApiService.kt</span> — Endpoints for stock bars, crypto quotes, and
+					<li><span class="code-tag">AlpacaApiService.kt</span> - Endpoints for stock bars, crypto quotes, and
 						assets. Order placement and portfolio endpoints not yet implemented.</li>
-					<li><span class="code-tag">StockTradingManager.kt</span> — Orchestrates trading logic. Currently no
-						real order placement — to be wired to per-user OAuth tokens.</li>
-					<li><span class="code-tag">SecureStorage.kt</span> — Will be used to store per-user OAuth access and
+					<li><span class="code-tag">StockTradingManager.kt</span> - Orchestrates trading logic. Currently no
+						real order placement - to be wired to per-user OAuth tokens.</li>
+					<li><span class="code-tag">SecureStorage.kt</span> - Will be used to store per-user OAuth access and
 						refresh tokens after migration.</li>
 				</ul>
 				<div class="warn-box">⚠️ The current static key approach means all users share a single paper trading
@@ -999,11 +999,11 @@
 				<h2>Provider Technical Analysis</h2>
 
 				<div class="provider-section">
-					<h3 style="color:#6366f1">1. Alpaca — Trading API + Connect (OAuth) <span
+					<h3 style="color:#6366f1">1. Alpaca - Trading API + Connect (OAuth) <span
 							class="badge badge-recommend" style="margin-left:8px">✅ Recommended</span></h3>
 					<p>Alpaca's Connect API is purpose-built for our architecture. Users create their own Alpaca
 						accounts, authorize our app via OAuth 2.0, and we receive scoped access tokens to trade and
-						retrieve portfolio data on their behalf. KYC is fully handled by Alpaca during user sign-up — we
+						retrieve portfolio data on their behalf. KYC is fully handled by Alpaca during user sign-up - we
 						are completely out of that flow.</p>
 					<h3>Authentication Flow</h3>
 					<p>Standard OAuth 2.0 Authorization Code flow. Our app redirects users to Alpaca's authorization
@@ -1013,20 +1013,20 @@
 							class="code-tag">SecureStorage.kt</span> per user.</p>
 					<h3>Files to Create / Modify</h3>
 					<ul>
-						<li><strong>New:</strong> <span class="code-tag">AlpacaOAuthManager.kt</span> — OAuth flow,
+						<li><strong>New:</strong> <span class="code-tag">AlpacaOAuthManager.kt</span> - OAuth flow,
 							token exchange, refresh logic</li>
-						<li><strong>New:</strong> <span class="code-tag">AlpacaConnectActivity.kt</span> — WebView for
+						<li><strong>New:</strong> <span class="code-tag">AlpacaConnectActivity.kt</span> - WebView for
 							OAuth login page with deep link callback</li>
-						<li><strong>Modify:</strong> <span class="code-tag">AlpacaConfig.kt</span> — Add Client ID,
+						<li><strong>Modify:</strong> <span class="code-tag">AlpacaConfig.kt</span> - Add Client ID,
 							redirect URI, OAuth scopes</li>
-						<li><strong>Modify:</strong> <span class="code-tag">AlpacaClient.kt</span> — Swap static key
+						<li><strong>Modify:</strong> <span class="code-tag">AlpacaClient.kt</span> - Swap static key
 							headers for per-user Bearer token</li>
-						<li><strong>Modify:</strong> <span class="code-tag">AlpacaApiService.kt</span> — Add <span
+						<li><strong>Modify:</strong> <span class="code-tag">AlpacaApiService.kt</span> - Add <span
 								class="code-tag">/v2/orders</span>, <span class="code-tag">/v2/positions</span>, <span
 								class="code-tag">/v2/account</span> endpoints</li>
-						<li><strong>Modify:</strong> <span class="code-tag">StockTradingManager.kt</span> — Wire up real
+						<li><strong>Modify:</strong> <span class="code-tag">StockTradingManager.kt</span> - Wire up real
 							per-user order placement</li>
-						<li><strong>Modify:</strong> <span class="code-tag">AndroidManifest.xml</span> — Register <span
+						<li><strong>Modify:</strong> <span class="code-tag">AndroidManifest.xml</span> - Register <span
 								class="code-tag">clauapp://alpaca/callback</span> deep link</li>
 					</ul>
 					<h3>Plaid Integration</h3>
@@ -1036,13 +1036,13 @@
 						Relationships API. No custom bridge engineering required.</p>
 					<h3>Assets & Endpoints</h3>
 					<ul>
-						<li>US equities (11,000+), ETFs, fractional shares — <span class="code-tag">/v2/orders</span>,
+						<li>US equities (11,000+), ETFs, fractional shares - <span class="code-tag">/v2/orders</span>,
 							<span class="code-tag">/v2/positions</span>, <span class="code-tag">/v2/account</span></li>
-						<li>Options trading — <span class="code-tag">/v2/options/contracts</span></li>
-						<li>Crypto 24/7 via Alpaca Crypto (FinCEN-registered) — same orders API, <span
+						<li>Options trading - <span class="code-tag">/v2/options/contracts</span></li>
+						<li>Crypto 24/7 via Alpaca Crypto (FinCEN-registered) - same orders API, <span
 								class="code-tag">asset_class: crypto</span></li>
-						<li>WebSocket streaming — <span class="code-tag">wss://stream.data.alpaca.markets</span></li>
-						<li>Market data — free IEX tier included; SIP tier ~$9/month for the platform</li>
+						<li>WebSocket streaming - <span class="code-tag">wss://stream.data.alpaca.markets</span></li>
+						<li>Market data - free IEX tier included; SIP tier ~$9/month for the platform</li>
 					</ul>
 					<h3>Pricing</h3>
 					<p>Trading API access: <strong>free</strong>. No per-account fees. Commission-free on US equities.
@@ -1051,27 +1051,27 @@
 					<ul>
 						<li>Users must create or already have an Alpaca account</li>
 						<li>We do not control the onboarding UX during Alpaca account creation</li>
-						<li>OAuth app approval required before production use — apply early</li>
+						<li>OAuth app approval required before production use - apply early</li>
 						<li>Rate limits: 200 requests/minute on free tier</li>
 					</ul>
 				</div>
 
 				<div class="provider-section">
-					<h3 style="color:#10b981">2. Tradier — Trading API + OAuth 2.0 <span class="badge badge-consider"
+					<h3 style="color:#10b981">2. Tradier - Trading API + OAuth 2.0 <span class="badge badge-consider"
 							style="margin-left:8px">🟡 Consider</span></h3>
 					<p>Tradier offers a clean OAuth 2.0 flow for third-party apps. KYC is handled entirely by Tradier.
 						However, no crypto support and no official Plaid partnership make it a weak fit for our current
 						product requirements.</p>
 					<h3>Key Gaps</h3>
 					<ul>
-						<li><strong>No crypto support</strong> — hard gap for our product roadmap</li>
-						<li><strong>No official Plaid integration</strong> — custom ACH bridge engineering required</li>
+						<li><strong>No crypto support</strong> - hard gap for our product roadmap</li>
+						<li><strong>No official Plaid integration</strong> - custom ACH bridge engineering required</li>
 						<li>Partner approval adds lead time before OAuth is available in production</li>
 					</ul>
 				</div>
 
 				<div class="provider-section">
-					<h3 style="color:#f59e0b">3. SnapTrade — Universal Brokerage Connector <span
+					<h3 style="color:#f59e0b">3. SnapTrade - Universal Brokerage Connector <span
 							class="badge badge-future" style="margin-left:8px">🔵 Future Option</span></h3>
 					<p>SnapTrade lets users connect existing accounts at 20+ brokerages (Fidelity, Schwab, Robinhood,
 						Coinbase, etc.) through one API. Best suited for Phase 2 when onboarding data shows users
@@ -1082,7 +1082,7 @@
 				</div>
 
 				<div class="provider-section">
-					<h3 style="color:#ef4444">4. Interactive Brokers (IBKR) — Web API + OAuth <span
+					<h3 style="color:#ef4444">4. Interactive Brokers (IBKR) - Web API + OAuth <span
 							class="badge badge-defer" style="margin-left:8px">🔴 Defer</span></h3>
 					<p>Broadest global asset coverage but heavyweight compliance approval, no Plaid partnership, complex
 						session management, and requires funded Pro accounts. Significantly over-engineered for our
@@ -1160,18 +1160,18 @@
 					<div style="background:#faf5ff;border:1.5px solid #d8b4fe;border-radius:10px;padding:16px 20px">
 						<div
 							style="font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#7c3aed;margin-bottom:6px">
-							Step 1 — Apply for Alpaca OAuth App Access</div>
+							Step 1 - Apply for Alpaca OAuth App Access</div>
 						<p style="font-size:14px;color:#374151;line-height:1.65;margin:0">Go to <strong>alpaca.markets →
 								Developer → OAuth Apps</strong> and submit an application. You will need your app name,
 							description, redirect URI (<span class="code-tag">clauapp://alpaca/callback</span>), and
 							requested scopes (<span class="code-tag">account:write</span>, <span
 								class="code-tag">data</span>). You will receive a Client ID and Client Secret upon
-							approval. This can take several days — apply immediately.</p>
+							approval. This can take several days - apply immediately.</p>
 					</div>
 					<div style="background:#fff7ed;border:1.5px solid #fed7aa;border-radius:10px;padding:16px 20px">
 						<div
 							style="font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#c2410c;margin-bottom:6px">
-							Step 2 — Add Client ID & Secret to local.properties</div>
+							Step 2 - Add Client ID & Secret to local.properties</div>
 						<p style="font-size:14px;color:#374151;line-height:1.65;margin:0">Once approved, add <span
 								class="code-tag">ALPACA_CLIENT_ID</span> and <span
 								class="code-tag">ALPACA_CLIENT_SECRET</span> to <span
@@ -1191,7 +1191,7 @@
 							<div class="tl-line"></div>
 						</div>
 						<div class="tl-body">
-							<div class="tl-phase" style="color:#6366f1">Phase 1 — OAuth Flow</div>
+							<div class="tl-phase" style="color:#6366f1">Phase 1 - OAuth Flow</div>
 							<div class="tl-title">AlpacaOAuthManager + AlpacaConnectActivity</div>
 							<div class="tl-desc">Implement the full Authorization Code flow. WebView redirects to
 								Alpaca's authorize endpoint, captures the callback code via deep link (<span
@@ -1205,7 +1205,7 @@
 							<div class="tl-line"></div>
 						</div>
 						<div class="tl-body">
-							<div class="tl-phase" style="color:#6366f1">Phase 2 — Per-User API Client</div>
+							<div class="tl-phase" style="color:#6366f1">Phase 2 - Per-User API Client</div>
 							<div class="tl-title">Update AlpacaClient + AlpacaConfig</div>
 							<div class="tl-desc">Swap the static key headers in AlpacaClient for a per-user Bearer token
 								injected at request time. AlpacaConfig gains OAuth constants (Client ID, redirect URI,
@@ -1219,7 +1219,7 @@
 							<div class="tl-line"></div>
 						</div>
 						<div class="tl-body">
-							<div class="tl-phase" style="color:#6366f1">Phase 3 — Portfolio & Orders</div>
+							<div class="tl-phase" style="color:#6366f1">Phase 3 - Portfolio & Orders</div>
 							<div class="tl-title">Extend AlpacaApiService + StockTradingManager</div>
 							<div class="tl-desc">Add <span class="code-tag">/v2/account</span>, <span
 									class="code-tag">/v2/positions</span>, <span class="code-tag">/v2/orders</span> to
@@ -1233,7 +1233,7 @@
 							<div class="tl-line"></div>
 						</div>
 						<div class="tl-body">
-							<div class="tl-phase" style="color:#6366f1">Phase 4 — Plaid → ACH Funding</div>
+							<div class="tl-phase" style="color:#6366f1">Phase 4 - Plaid → ACH Funding</div>
 							<div class="tl-title">Plaid processor_token → Alpaca ACH Relationships</div>
 							<div class="tl-desc">After user links their bank via Plaid Link, generate a <span
 									class="code-tag">processor_token</span> specifying <span
@@ -1249,7 +1249,7 @@
 							<div class="tl-line"></div>
 						</div>
 						<div class="tl-body">
-							<div class="tl-phase" style="color:#10b981">Phase 5 — Paper → Live</div>
+							<div class="tl-phase" style="color:#10b981">Phase 5 - Paper → Live</div>
 							<div class="tl-title">Switch users from paper to live trading environment</div>
 							<div class="tl-desc">Alpaca supports both paper (<span
 									class="code-tag">paper-api.alpaca.markets</span>) and live (<span
@@ -1263,7 +1263,7 @@
 							<div class="tl-dot" style="background:#94a3b8"></div>
 						</div>
 						<div class="tl-body">
-							<div class="tl-phase" style="color:#94a3b8">Future — SnapTrade (If Needed)</div>
+							<div class="tl-phase" style="color:#94a3b8">Future - SnapTrade (If Needed)</div>
 							<div class="tl-title">Multi-broker support for users with existing accounts</div>
 							<div class="tl-desc">If onboarding data shows drop-off at the Alpaca account creation step,
 								SnapTrade eliminates that friction by letting users connect Fidelity, Schwab, Robinhood,
@@ -1274,7 +1274,7 @@
 			</div>
 
 			<div class="card">
-				<div class="card-title">What Alpaca Handles — You Don't Touch</div>
+				<div class="card-title">What Alpaca Handles - You Don't Touch</div>
 				<div class="card-sub">Clau is the UI. Alpaca is the regulated engine behind it.</div>
 				<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px">
 					<div
@@ -1308,7 +1308,7 @@
 			<div class="rec-box">
 				<div class="label">Action Items</div>
 				<h3>What to do right now</h3>
-				<p><strong>1.</strong> Apply for Alpaca OAuth app access at alpaca.markets — this is the only hard
+				<p><strong>1.</strong> Apply for Alpaca OAuth app access at alpaca.markets - this is the only hard
 					blocker and can take several days.</p>
 				<p><strong>2.</strong> Launch with paper trading + delayed data at zero cost. Upgrade to real-time data
 					($9/mo) only when users demand it.</p>
@@ -1341,10 +1341,10 @@
 		const providers = ["Alpaca", "Tradier", "SnapTrade", "IBKR"];
 		const verdicts = { Alpaca: { label: "✅ Recommended", cls: "badge-recommend" }, Tradier: { label: "🟡 Consider", cls: "badge-consider" }, SnapTrade: { label: "🔵 Future Option", cls: "badge-future" }, IBKR: { label: "🔴 Defer", cls: "badge-defer" } };
 		const summaries = {
-			Alpaca: { tagline: "Our recommended choice", bg: "#eef2ff", color: "#6366f1", body: "Alpaca is purpose-built for our architecture. Users create their own Alpaca accounts, authorize our app via OAuth 2.0, and we trade on their behalf. Alpaca owns all KYC and compliance. The official Plaid partnership means bank linking works out of the box with no custom engineering. Stocks, ETFs, options, and crypto are all supported under one API at no monthly cost. Currently integrated via static key for market data — full OAuth migration is the next step.", pros: ["Official Plaid partnership — zero extra plumbing", "Free API access with no monthly fees", "Crypto supported natively 24/7", "Best developer docs and SDK support in class", "KYC, custody, SIPC insurance all handled by Alpaca"], cons: ["Users must create a new Alpaca account", "We don't control the onboarding UX during account creation", "OAuth app approval required before production"] },
-			Tradier: { tagline: "Solid backup for stocks & options", bg: "#ecfdf5", color: "#10b981", body: "Tradier is a developer-friendly brokerage with a clean OAuth flow. It handles KYC and compliance on behalf of users and offers free API access. However, it does not support crypto trading and there is no official Plaid partnership, making it a weaker fit for our current product.", pros: ["Free API access", "Clean OAuth 2.0 integration", "Strong stock and options coverage"], cons: ["No crypto support — a hard gap for our product", "No official Plaid integration — custom bridge required", "Smaller user base than Alpaca"] },
-			SnapTrade: { tagline: "Best for multi-broker flexibility", bg: "#fffbeb", color: "#f59e0b", body: "SnapTrade lets users link accounts they already have at 20+ brokerages through a single API. This removes the friction of asking users to sign up for a new account entirely. Best suited for Phase 2 when reducing onboarding friction becomes a measurable priority.", pros: ["Users connect existing accounts — no new sign-up required", "Covers 20+ brokerages in one integration", "We stay out of KYC entirely"], cons: ["Pricing not transparent — usage-based costs unclear at scale", "Crypto support is in beta", "Adds a cost layer on top of the broker"] },
-			IBKR: { tagline: "Institutional-grade, not startup-ready", bg: "#fef2f2", color: "#ef4444", body: "Interactive Brokers offers the broadest asset coverage — stocks, options, futures, forex, bonds, and crypto globally. However, third-party OAuth requires compliance review, an established business, and a proven product. Session management is complex. Best evaluated post-PMF.", pros: ["Broadest global asset coverage", "Free API for IBKR account holders", "Institutional reliability and scale"], cons: ["Compliance approval required before OAuth is permitted", "Requires funded Pro accounts — no free tier", "Complex two-tier session management with silent disconnects"] },
+			Alpaca: { tagline: "Our recommended choice", bg: "#eef2ff", color: "#6366f1", body: "Alpaca is purpose-built for our architecture. Users create their own Alpaca accounts, authorize our app via OAuth 2.0, and we trade on their behalf. Alpaca owns all KYC and compliance. The official Plaid partnership means bank linking works out of the box with no custom engineering. Stocks, ETFs, options, and crypto are all supported under one API at no monthly cost. Currently integrated via static key for market data - full OAuth migration is the next step.", pros: ["Official Plaid partnership - zero extra plumbing", "Free API access with no monthly fees", "Crypto supported natively 24/7", "Best developer docs and SDK support in class", "KYC, custody, SIPC insurance all handled by Alpaca"], cons: ["Users must create a new Alpaca account", "We don't control the onboarding UX during account creation", "OAuth app approval required before production"] },
+			Tradier: { tagline: "Solid backup for stocks & options", bg: "#ecfdf5", color: "#10b981", body: "Tradier is a developer-friendly brokerage with a clean OAuth flow. It handles KYC and compliance on behalf of users and offers free API access. However, it does not support crypto trading and there is no official Plaid partnership, making it a weaker fit for our current product.", pros: ["Free API access", "Clean OAuth 2.0 integration", "Strong stock and options coverage"], cons: ["No crypto support - a hard gap for our product", "No official Plaid integration - custom bridge required", "Smaller user base than Alpaca"] },
+			SnapTrade: { tagline: "Best for multi-broker flexibility", bg: "#fffbeb", color: "#f59e0b", body: "SnapTrade lets users link accounts they already have at 20+ brokerages through a single API. This removes the friction of asking users to sign up for a new account entirely. Best suited for Phase 2 when reducing onboarding friction becomes a measurable priority.", pros: ["Users connect existing accounts - no new sign-up required", "Covers 20+ brokerages in one integration", "We stay out of KYC entirely"], cons: ["Pricing not transparent - usage-based costs unclear at scale", "Crypto support is in beta", "Adds a cost layer on top of the broker"] },
+			IBKR: { tagline: "Institutional-grade, not startup-ready", bg: "#fef2f2", color: "#ef4444", body: "Interactive Brokers offers the broadest asset coverage - stocks, options, futures, forex, bonds, and crypto globally. However, third-party OAuth requires compliance review, an established business, and a proven product. Session management is complex. Best evaluated post-PMF.", pros: ["Broadest global asset coverage", "Free API for IBKR account holders", "Institutional reliability and scale"], cons: ["Compliance approval required before OAuth is permitted", "Requires funded Pro accounts - no free tier", "Complex two-tier session management with silent disconnects"] },
 		};
 
 		const totals = providers.map(p => radarScores[p].reduce((a, b) => a + b, 0));

@@ -127,7 +127,7 @@ const InteractiveBackground = () => {
 				const centY = constellation.stars.reduce((sum, s) => sum + s.y, 0) / constellation.stars.length;
 
 				constellation.stars.forEach((star, index) => {
-					const targetX = constellation.placement.cx * canvas.width  + (star.x - centX) * pxScale;
+					const targetX = constellation.placement.cx * canvas.width + (star.x - centX) * pxScale;
 					const targetY = constellation.placement.cy * canvas.height + (star.y - centY) * pxScale;
 
 					// Find available particle to assign as constellation star
@@ -316,8 +316,8 @@ const InteractiveBackground = () => {
 			window.removeEventListener('resize', handleResize);
 			cancelAnimationFrame(animationFrameId.current);
 		};
-	// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [dimensions, mousePosition]); // constellationData is a module-level constant — never changes
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [dimensions, mousePosition]); // constellationData is a module-level constant - never changes
 
 	// Separate effect to handle constellation restoration when data changes
 	useEffect(() => {
@@ -347,7 +347,7 @@ const InteractiveBackground = () => {
 			const centY = constellation.stars.reduce((sum, s) => sum + s.y, 0) / constellation.stars.length;
 
 			constellation.stars.forEach((star, index) => {
-				const targetX = constellation.placement.cx * canvas.width  + (star.x - centX) * pxScale;
+				const targetX = constellation.placement.cx * canvas.width + (star.x - centX) * pxScale;
 				const targetY = constellation.placement.cy * canvas.height + (star.y - centY) * pxScale;
 
 				// Find available particle to assign as constellation star
@@ -370,8 +370,8 @@ const InteractiveBackground = () => {
 				}
 			});
 		});
-	// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [gameData.unlockedConstellations]); // constellationData is a module-level constant — never changes
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [gameData.unlockedConstellations]); // constellationData is a module-level constant - never changes
 
 	return (
 		<>

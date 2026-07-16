@@ -67,17 +67,17 @@ export default async function handler(req, res) {
 			   - CI/CD pipeline with TeamCity
 
 			PROJECTS:
-			1. MiniQuest: AI Adventure Planner (Jan 2025-present) — Production platform with a 6-agent LangGraph pipeline (LocationParser→IntentParser→VenueScout→TavilyResearch→RoutingAgent→AdventureCreator). Discovers real venues via Google Places, 18-way parallel Tavily research, streams 3 adventures via SSE. ~4s warm-cache latency, 90%+ Redis cache hit rate, RAG personalization via ChromaDB. Deployed on GCP Cloud Run + Firebase. Stack: Python, LangGraph, FastAPI, OpenAI GPT-4o, React 18, TypeScript, MongoDB, Redis.
+			1. MiniQuest: AI Adventure Planner (Jan 2025-present) - Production platform with a 6-agent LangGraph pipeline (LocationParser→IntentParser→VenueScout→TavilyResearch→RoutingAgent→AdventureCreator). Discovers real venues via Google Places, 18-way parallel Tavily research, streams 3 adventures via SSE. ~4s warm-cache latency, 90%+ Redis cache hit rate, RAG personalization via ChromaDB. Deployed on GCP Cloud Run + Firebase. Stack: Python, LangGraph, FastAPI, OpenAI GPT-4o, React 18, TypeScript, MongoDB, Redis.
 
-			2. ATLAS: Clinical Decision Support (2024) — Full-stack clinical platform (Node.js, React, Next.js, TypeScript) with Google Gemini for generative diagnosis assistance. Processes structured and unstructured medical data. Live at atlas-clinical.vercel.app.
+			2. ATLAS: Clinical Decision Support (2024) - Full-stack clinical platform (Node.js, React, Next.js, TypeScript) with Google Gemini for generative diagnosis assistance. Processes structured and unstructured medical data. Live at atlas-clinical.vercel.app.
 
-			3. Medical Multi-Agent Framework (Sept-Dec 2024) — Fine-tuned Phi 3.5 Mini via Unsloth, 92% alignment with healthcare expertise requirements. Python, PyTorch, LangChain.
+			3. Medical Multi-Agent Framework (Sept-Dec 2024) - Fine-tuned Phi 3.5 Mini via Unsloth, 92% alignment with healthcare expertise requirements. Python, PyTorch, LangChain.
 
-			4. MENTOR Email Generator (Jul-Aug 2024) — React tool for students to craft cold emails to professors, 50+ professor database, 87% adoption rate.
+			4. MENTOR Email Generator (Jul-Aug 2024) - React tool for students to craft cold emails to professors, 50+ professor database, 87% adoption rate.
 
-			5. Multimodal Video Ad Classifier (Jun 2024) — Analyzed 150 video ads, 81.43% agreement with human coders. F1=0.88 branding, F1=0.81 emotional intent. Python, TensorFlow, OpenCV.
+			5. Multimodal Video Ad Classifier (Jun 2024) - Analyzed 150 video ads, 81.43% agreement with human coders. F1=0.88 branding, F1=0.81 emotional intent. Python, TensorFlow, OpenCV.
 
-			6. ML-based Glioma Classification (Feb-Apr 2024) — 99% accuracy on 862 patient records using k-NN and Naive Bayes. Python, scikit-learn, Pandas.
+			6. ML-based Glioma Classification (Feb-Apr 2024) - 99% accuracy on 862 patient records using k-NN and Naive Bayes. Python, scikit-learn, Pandas.
 
 			SKILLS (top): Python 95%, SQL 90%, FastAPI 90%, Machine Learning 90%, LangGraph/LangChain 87%, PostgreSQL 88%, Docker 85%, NLP 85%, React 82%, React Native 78%, TypeScript 78%, Node.js 75%, AWS 80%, GCP 80%.
 

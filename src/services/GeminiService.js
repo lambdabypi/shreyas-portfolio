@@ -79,14 +79,14 @@ class GeminiService {
 
 		// ── 2. Require a navigation-intent trigger ──────────────────────────────
 		const NAV_VERBS = ['show', 'go to', 'navigate', 'take me', 'open', 'explore', 'display'];
-		const IMPLICIT  = [
+		const IMPLICIT = [
 			'tell me about', 'what about', 'about his',
 			"shreyas's", 'his projects', 'his experience',
 			'his interests', 'his work',
 		];
 
 		const hasIntent = NAV_VERBS.some(t => lowerMsg.includes(t)) ||
-		                  IMPLICIT.some(t => lowerMsg.includes(t));
+			IMPLICIT.some(t => lowerMsg.includes(t));
 
 		if (!hasIntent) return { shouldNavigate: false, targetSection: null };
 
@@ -143,17 +143,17 @@ class GeminiService {
 
 		// Navigation responses
 		if (shouldNavigate) {
-			if (targetSection === 'projects') return { response: "Arf arf! *excited barking* 🐕 Shreyas has built some pawsome things — MiniQuest AI planner, ATLAS clinical platform, and more! *runs around excitedly* Taking you to his projects now! *happy bouncing*", mood: 'excited' };
+			if (targetSection === 'projects') return { response: "Arf arf! *excited barking* 🐕 Shreyas has built some pawsome things - MiniQuest AI planner, ATLAS clinical platform, and more! *runs around excitedly* Taking you to his projects now! *happy bouncing*", mood: 'excited' };
 			if (targetSection === 'vr-projects') return { response: "*sniff sniff* 🐾 VR projects? Those are super cool! *tilts head* Shreyas creates amazing immersive experiences in Unity and mixed reality! I wish I could fetch sticks in VR! Let me show you! *playful barking*", mood: 'curious' };
-			if (targetSection === 'skills') return { response: "Woof! *sits like a good boy* 🏆 My human is SO skilled! *proud stance* Python at 95%, SQL at 90%, LangGraph, FastAPI — he's basically a superhero! Let me show you his full skills tree! *excited panting*", mood: 'proud' };
+			if (targetSection === 'skills') return { response: "Woof! *sits like a good boy* 🏆 My human is SO skilled! *proud stance* Python at 95%, SQL at 90%, LangGraph, FastAPI - he's basically a superhero! Let me show you his full skills tree! *excited panting*", mood: 'proud' };
 			if (targetSection === 'experience') return { response: "*happy barking* 🐕 Shreyas has had amazing jobs! He's a Full-Stack AI Engineer at Vivytech and an AI/ML Engineer at Intelligent DataWorks! *tail wagging* His resume is in this section too! *spins with pride*", mood: 'proud' };
-			if (targetSection === 'interests') return { response: "Woof woof! *playful bouncing* 🎾 Interests? I LOVE this topic! *spins excitedly* Shreyas is into VR, music, and travel — and of course, he has ME, his adorable dog assistant! *happy panting*", mood: 'playful' };
-			if (targetSection === 'contact') return { response: "Woof! *helpful panting* ✉️ Want to reach Shreyas? His contact section has email, LinkedIn, and GitHub! *tail wagging* He loves hearing from people — let me take you there! *happy bark*", mood: 'happy' };
+			if (targetSection === 'interests') return { response: "Woof woof! *playful bouncing* 🎾 Interests? I LOVE this topic! *spins excitedly* Shreyas is into VR, music, and travel - and of course, he has ME, his adorable dog assistant! *happy panting*", mood: 'playful' };
+			if (targetSection === 'contact') return { response: "Woof! *helpful panting* ✉️ Want to reach Shreyas? His contact section has email, LinkedIn, and GitHub! *tail wagging* He loves hearing from people - let me take you there! *happy bark*", mood: 'happy' };
 		}
 
 		// Resume / download
 		if (this.containsAny(lowerMsg, ['resume', 'cv', 'curriculum vitae'])) {
-			return { response: "*helpful tail wag* 📄 Shreyas's resume is in the Experience section — there's a download button right there! *excited bark* It covers Vivytech, Intelligent DataWorks, and Chipmonk! Taking you there now! *happy panting*", mood: 'happy' };
+			return { response: "*helpful tail wag* 📄 Shreyas's resume is in the Experience section - there's a download button right there! *excited bark* It covers Vivytech, Intelligent DataWorks, and Chipmonk! Taking you there now! *happy panting*", mood: 'happy' };
 		}
 
 		// Contact
@@ -163,11 +163,11 @@ class GeminiService {
 
 		// Tech-specific
 		if (this.containsAny(lowerMsg, ['python', 'programming language', 'coding'])) {
-			return { response: "Arf! *excited tail wagging* 🐕 Python is my human's FAVORITE language — 95% skill level! *happy panting* He uses it for all his AI projects, FastAPI backends, and ML models. Not about actual snakes though, thank goodness! *playful bark*", mood: 'excited' };
+			return { response: "Arf! *excited tail wagging* 🐕 Python is my human's FAVORITE language - 95% skill level! *happy panting* He uses it for all his AI projects, FastAPI backends, and ML models. Not about actual snakes though, thank goodness! *playful bark*", mood: 'excited' };
 		}
 
 		if (this.containsAny(lowerMsg, ['machine learning', 'artificial intelligence', 'neural', 'deep learning', 'langgraph', 'langchain'])) {
-			return { response: "*tilts head curiously* 🤖 Machine Learning is like teaching computers tricks — just like I learned to sit and fetch! *proud stance* Shreyas is 90% skilled here and has built multi-agent LLM pipelines! *happy barking*", mood: 'curious' };
+			return { response: "*tilts head curiously* 🤖 Machine Learning is like teaching computers tricks - just like I learned to sit and fetch! *proud stance* Shreyas is 90% skilled here and has built multi-agent LLM pipelines! *happy barking*", mood: 'curious' };
 		}
 
 		if (this.containsAny(lowerMsg, ['miniquest', 'adventure', 'itinerary', 'travel planner'])) {
@@ -175,7 +175,7 @@ class GeminiService {
 		}
 
 		if (this.containsAny(lowerMsg, ['atlas', 'clinical', 'medical diagnosis', 'healthcare platform'])) {
-			return { response: "*serious but excited* 🏥 ATLAS is Shreyas's clinical decision support platform! *proud panting* It uses Google Gemini for generative diagnosis assistance — basically a super-smart medical assistant! *tail wagging*", mood: 'proud' };
+			return { response: "*serious but excited* 🏥 ATLAS is Shreyas's clinical decision support platform! *proud panting* It uses Google Gemini for generative diagnosis assistance - basically a super-smart medical assistant! *tail wagging*", mood: 'proud' };
 		}
 
 		if (this.containsAny(lowerMsg, ['medical framework', 'multi-agent', 'phi 3.5', 'fine-tun'])) {
@@ -183,15 +183,15 @@ class GeminiService {
 		}
 
 		if (this.containsAny(lowerMsg, ['video classifier', 'video ad classifier', 'multimodal'])) {
-			return { response: "*sniff sniff* 📺 The Video Ad Classifier is super cool! *curious head tilt* Shreyas taught computers to watch and understand 150 video ads — kind of like how I can tell the mailman from a squirrel! It got 81.43% agreement with humans! *excited barking*", mood: 'curious' };
+			return { response: "*sniff sniff* 📺 The Video Ad Classifier is super cool! *curious head tilt* Shreyas taught computers to watch and understand 150 video ads - kind of like how I can tell the mailman from a squirrel! It got 81.43% agreement with humans! *excited barking*", mood: 'curious' };
 		}
 
 		if (this.containsAny(lowerMsg, ['glioma', 'cancer', 'medical classification', 'knn', 'naive bayes'])) {
-			return { response: "Woof! 🔬 *proud stance* The Glioma Classification system uses k-NN and Naive Bayes on 862 patient records and got 99% accuracy! *impressed bark* That's like getting 99 treats out of 100 — almost perfect! *happy panting*", mood: 'proud' };
+			return { response: "Woof! 🔬 *proud stance* The Glioma Classification system uses k-NN and Naive Bayes on 862 patient records and got 99% accuracy! *impressed bark* That's like getting 99 treats out of 100 - almost perfect! *happy panting*", mood: 'proud' };
 		}
 
 		if (this.containsAny(lowerMsg, ['who are you', 'what are you', 'fido', 'tell me about yourself'])) {
-			return { response: "Woof woof! *excited bouncing* 🐕 I'm Fido! Shreyas's loyal dog and portfolio assistant! *tail wagging intensifies* I know everything about my human — his projects, skills, experience, everything! Ask me anything! *happy panting*", mood: 'excited' };
+			return { response: "Woof woof! *excited bouncing* 🐕 I'm Fido! Shreyas's loyal dog and portfolio assistant! *tail wagging intensifies* I know everything about my human - his projects, skills, experience, everything! Ask me anything! *happy panting*", mood: 'excited' };
 		}
 
 		if (this.containsAny(lowerMsg, ['who is shreyas', 'about shreyas', 'tell me about shreyas'])) {
