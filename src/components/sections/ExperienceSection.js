@@ -1,11 +1,19 @@
 // src/components/sections/ExperienceSection.js
-import { usePortfolio } from '../../context/PortfolioContext';
 import { GlassHeader, GlassButton } from '../ui/GlassComponents';
 import { DownloadIcon } from '../icons';
 import { experiences, education } from '../../data/experienceData';
 
 // Per-company visual identity
 const COMPANY_CONFIG = {
+	'Community Dreams Foundation': {
+		gradient:  'from-fuchsia-400 to-pink-500',
+		accent:    'text-fuchsia-400',
+		border:    'border-fuchsia-500/25',
+		topBar:    'from-fuchsia-400 to-pink-500',
+		badge:     'bg-fuchsia-500/15 text-fuchsia-300 border border-fuchsia-500/20',
+		dot:       'from-fuchsia-400 to-pink-500',
+		initial:   'C',
+	},
 	'Vivytech': {
 		gradient:  'from-teal-400 to-emerald-500',
 		accent:    'text-teal-400',
@@ -24,7 +32,7 @@ const COMPANY_CONFIG = {
 		dot:       'from-blue-400 to-indigo-500',
 		initial:   'I',
 	},
-	'Chipmonk Technologies Pvt. Ltd.': {
+	'Chipmonk Technologies': {
 		gradient:  'from-orange-400 to-amber-500',
 		accent:    'text-orange-400',
 		border:    'border-orange-500/25',
@@ -32,6 +40,15 @@ const COMPANY_CONFIG = {
 		badge:     'bg-orange-500/15 text-orange-300 border border-orange-500/20',
 		dot:       'from-orange-400 to-amber-500',
 		initial:   'C',
+	},
+	'Helping Panda': {
+		gradient:  'from-slate-300 to-slate-500',
+		accent:    'text-slate-300',
+		border:    'border-slate-400/25',
+		topBar:    'from-slate-300 to-slate-500',
+		badge:     'bg-slate-500/15 text-slate-200 border border-slate-400/20',
+		dot:       'from-slate-300 to-slate-500',
+		initial:   'H',
 	},
 };
 
@@ -91,7 +108,7 @@ const ExperienceItem = ({ experience, isLast }) => {
 					<div className="flex items-center gap-2 mb-3">
 						<span className={`text-sm font-semibold ${cfg.accent}`}>{experience.company}</span>
 						<span className="text-white/30 text-xs">·</span>
-						<span className="text-white/40 text-xs">{experience.location}</span>
+						<span className="text-white/55 text-xs">{experience.location}</span>
 					</div>
 
 					{/* Bullets */}
@@ -142,13 +159,20 @@ const EducationItem = ({ edu }) => {
 						<div className="flex items-center gap-2 mt-0.5">
 							<span className={`text-sm font-medium ${cfg.accent}`}>{edu.institution}</span>
 							<span className="text-white/30 text-xs">·</span>
-							<span className="text-white/40 text-xs">{edu.location}</span>
+							<span className="text-white/55 text-xs">{edu.location}</span>
 						</div>
 					</div>
 				</div>
 
+				{edu.notes && (
+					<ul className="space-y-1 mb-3">
+						{edu.notes.map((note, i) => (
+							<li key={i} className="text-sm text-white/70 leading-relaxed">{note}</li>
+						))}
+					</ul>
+				)}
 				<div>
-					<p className="text-white/40 text-xs uppercase tracking-wider mb-2">Relevant Courses</p>
+					<p className="text-white/55 text-xs uppercase tracking-wider mb-2">Relevant Courses</p>
 					<div className="flex flex-wrap gap-1.5">
 						{edu.courses.map((course, i) => (
 							<span key={i} className={`text-xs px-2 py-0.5 rounded-full font-medium ${cfg.badge}`}>
@@ -163,14 +187,13 @@ const EducationItem = ({ edu }) => {
 };
 
 const ExperienceSection = () => {
-	const { isAnimating } = usePortfolio();
 
 	return (
-		<div className={`transition-opacity duration-800 ${isAnimating ? 'opacity-0' : 'opacity-100'}`}>
+		<div className="w-full flex justify-center">
 			<div className="w-full max-w-4xl bg-transparent backdrop-blur-lg rounded-lg shadow-lg flex flex-col border border-white/30">
 				<GlassHeader title="Professional Experience" />
 
-				<div className="p-4 sm:p-6 overflow-y-auto max-h-[70vh] glass-scrollbar" style={{ maxHeight: 'min(70vh, 70dvh)' }}>
+				<div className="p-4 sm:p-6">
 					{/* Experience timeline */}
 					<div>
 						{experiences.map((exp, idx) => (
@@ -184,7 +207,7 @@ const ExperienceSection = () => {
 
 					{/* Education */}
 					<div className="mt-8">
-						<p className="text-white/40 text-xs uppercase tracking-widest mb-4">Education</p>
+						<p className="text-white/55 text-xs uppercase tracking-widest mb-4">Education</p>
 						<div className="space-y-4">
 							{education.map((edu, idx) => (
 								<EducationItem key={idx} edu={edu} />

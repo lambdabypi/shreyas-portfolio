@@ -1,6 +1,7 @@
 // src/components/sections/VRProjectsSection.js
 import { usePortfolio } from '../../context/PortfolioContext';
 import { GlassHeader, GlassCard } from '../ui/GlassComponents';
+import { useScrollToSectionOnChange } from '../../hooks/useScrollToSectionOnChange';
 import { ArrowLeftIcon } from '../icons';
 import vrProjectsData from '../../data/vrProjectsData';
 
@@ -234,7 +235,7 @@ const VRProjectCard = ({ project, onClick }) => {
 				<h3 className={`text-lg font-bold mb-1.5 text-white group-hover:${cfg.accent.replace('text-', 'text-')} transition-colors leading-snug`}>
 					{project.title}
 				</h3>
-				<p className="text-white/50 text-sm mb-4 line-clamp-2">
+				<p className="text-white/65 text-sm mb-4 line-clamp-2">
 					{project.description}
 				</p>
 				<div className="flex flex-wrap gap-1.5">
@@ -244,7 +245,7 @@ const VRProjectCard = ({ project, onClick }) => {
 						</span>
 					))}
 					{project.tags.length > 3 && (
-						<span className="text-xs px-2 py-0.5 rounded-full border border-white/10 text-white/40">
+						<span className="text-xs px-2 py-0.5 rounded-full border border-white/10 text-white/55">
 							+{project.tags.length - 3}
 						</span>
 					)}
@@ -262,7 +263,7 @@ const VRProjectDetail = ({ project, onBack }) => {
 		<div className="w-full max-w-4xl bg-transparent backdrop-blur-lg rounded-lg shadow-lg flex flex-col border border-white/30">
 			<GlassHeader title="VR Project Details" />
 
-			<div className="p-6 overflow-y-auto max-h-[70vh] glass-scrollbar" style={{ maxHeight: 'min(70vh, 70dvh)' }}>
+			<div className="p-6">
 				<button
 					onClick={onBack}
 					className="mb-6 flex items-center text-blue-400 hover:text-white transition-colors glass-button px-3 py-1.5 rounded-lg"
@@ -321,7 +322,7 @@ const VRProjectDetail = ({ project, onBack }) => {
 							{project.title}
 						</h2>
 						<div className={`mb-3 font-medium text-sm ${cfg.accent} opacity-70`}>{project.period}</div>
-						<p className="text-white/60 mb-4 text-sm">{project.description}</p>
+						<p className="text-white/75 mb-4 text-sm">{project.description}</p>
 						<p className="text-white mb-6 text-sm leading-relaxed">{project.details}</p>
 
 						<div className="grid grid-cols-2 gap-3">
@@ -341,23 +342,24 @@ const VRProjectDetail = ({ project, onBack }) => {
 
 // ── Section ───────────────────────────────────────────────────────────────────
 const VRProjectsSection = () => {
-	const { selectedVRProject, setSelectedVRProject, isAnimating } = usePortfolio();
+	const { selectedVRProject, setSelectedVRProject } = usePortfolio();
+	useScrollToSectionOnChange('vr-projects', selectedVRProject);
 
 	if (selectedVRProject) {
 		const project = vrProjectsData.find(p => p.id === selectedVRProject);
 		return (
-			<div className={`transition-opacity duration-800 ${isAnimating ? 'opacity-0' : 'opacity-100'}`}>
+			<div className="w-full flex justify-center">
 				<VRProjectDetail project={project} onBack={() => setSelectedVRProject(null)} />
 			</div>
 		);
 	}
 
 	return (
-		<div className={`transition-opacity duration-800 ${isAnimating ? 'opacity-0' : 'opacity-100'}`}>
+		<div className="w-full flex justify-center">
 			<div className="w-full max-w-4xl bg-transparent backdrop-blur-lg rounded-lg shadow-lg flex flex-col border border-white/30">
 				<GlassHeader title="VR & Mixed Reality Projects" />
 
-				<div className="p-6 overflow-y-auto max-h-[70vh] glass-scrollbar" style={{ maxHeight: 'min(70vh, 70dvh)' }}>
+				<div className="p-6">
 					<div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-5">
 						{vrProjectsData.map((project) => (
 							<VRProjectCard

@@ -46,43 +46,52 @@ export default async function handler(req, res) {
 			PORTFOLIO SECTIONS: Projects | VR Projects | Skills | Experience | Interests | Contact
 
 			ABOUT SHREYAS:
-			- Software engineer and AI builder finishing MS in Data Analytics Engineering at Northeastern University, Boston (graduating Dec 2025)
+			- AI/ML engineer with three years building production systems, two of them focused on LLM-powered products. Based in Jersey City, NJ.
+			- Ships agentic systems end to end and builds the evaluation and grounding that make them trustworthy. Routes between models by context and cost rather than calling one model for everything.
+			- MS in Data Analytics Engineering, Northeastern University (Sept 2023-Dec 2025, GPA 3.95). Capstone: ATLAS.
 			- BE in AI/ML from BMSIT&M, Bangalore (2019-2023)
 
-			CURRENT EXPERIENCE:
-			1. Full-Stack AI/Mobile Engineer at Vivytech (May 2024-present, Boston):
-			   - Built Splitz from scratch to production MVP in 4 weeks (React Native, Express.js, PostgreSQL, Socket.IO)
-			   - Led AWS infrastructure recovery after EC2 intrusion: rebuilt in 48h, secured with fail2ban/firewalld/AES-256
-			   - Engineered Clau AI financial app: Gemini-powered finance assistant + Alpaca brokerage OAuth for real-time trading
-			   - Reduced Banking Intelligence report latency by 35% via parallel Gemini API section processing
+			EXPERIENCE:
+			1. Tech Lead at Community Dreams Foundation (Apr 2026-present, remote):
+			   - Delivered a full-stack CRM with a real-time AI voice pipeline from zero to production in 10 days, leading three engineers
+			   - Voice agent: Twilio Media Streams, Deepgram Nova-2 STT, three-tier NLU routing (Groq Llama, Gemini 1.5 Flash, GPT-4o), Deepgram Aura TTS, under 1s end-to-end latency on live calls
+			   - Built the CDF Project Leaderboard: 100-point scoring model in a SQL trigger, Supabase row-level security across four roles, expiring share links
 
-			2. AI/ML Engineer at Intelligent DataWorks (Jan 2025-Aug 2025, Boston):
-			   - Architected HR management platform with FastAPI, PostgreSQL, Pydantic (30% modularity improvement)
-			   - JWT/bcrypt/AWS SES security layer with role-based access control
-			   - AI hiring pipelines with Streamlit and automated candidate scoring
+			2. Founding Engineer at Vivytech (May 2024-May 2026, Boston):
+			   - Ran discovery and demos with bank clients in the US and Latin America; one engagement became a signed deal that ran in production
+			   - Architected the Banking Intelligence API (Node.js, TypeScript, Express, PostgreSQL, AWS); agentic LLM pipeline on Cohere and Gemini; Plaid across 11,000+ institutions
+			   - Banking Intelligence Command reports: 35% faster via parallel processing and Redis caching
+			   - Led recovery from a live AWS EC2 intrusion within 48 hours
+			   - Also shipped Splitz (React Native MVP in 4 weeks) and Clau (Gemini finance app with Alpaca trading)
 
-			3. Machine Learning Engineer at Chipmonk Technologies (Sept 2022-Aug 2023, Bangalore):
-			   - Computer-vision linear regression model for construction tolerance detection (30% precision improvement)
-			   - MySQL schema for multi-site construction metrics (25% faster queries)
-			   - CI/CD pipeline with TeamCity
+			3. AI/ML Engineer at Intelligent DataWorks (Jan 2025-Aug 2025, Boston):
+			   - HR platform on FastAPI microservices, PostgreSQL, Pydantic (30% reliability improvement)
+			   - AI candidate evaluation with LangChain and OpenAI, cutting screening time 40%
+
+			4. AI Engineer at Chipmonk Technologies (Sept 2022-Aug 2023, Bangalore):
+			   - Supervised regression model for real-time video processing (OpenCV), 30% better tracking precision; TeamCity CI/CD
+
+			5. Co-Founder of Helping Panda (Apr 2020-Sept 2022, Bangalore): pandemic relief crowdfunding, roughly Rs. 80,000 raised
 
 			PROJECTS:
-			1. MiniQuest: AI Adventure Planner (Jan 2025-present) - Production platform with a 6-agent LangGraph pipeline (LocationParser→IntentParser→VenueScout→TavilyResearch→RoutingAgent→AdventureCreator). Discovers real venues via Google Places, 18-way parallel Tavily research, streams 3 adventures via SSE. ~4s warm-cache latency, 90%+ Redis cache hit rate, RAG personalization via ChromaDB. Deployed on GCP Cloud Run + Firebase. Stack: Python, LangGraph, FastAPI, OpenAI GPT-4o, React 18, TypeScript, MongoDB, Redis.
+			1. MiniQuest: Multi-Agent Adventure Generator (2025-2026, getminiquest.com) - Built alone, idea to production. 6-agent LangGraph pipeline (LocationParser, IntentParser, VenueScout, TavilyResearch, RoutingAgent, AdventureCreator) turns a prompt into a same-day itinerary for any US city. Tavily grounding verifies every venue exists and is open. MongoDB Atlas checkpointing, OpenTelemetry tracing, 90%+ cache hit rate, ~4s warm responses, 60% lower inference cost. GCP Cloud Run, React, React Native.
 
-			2. ATLAS: Clinical Decision Support (2024) - Full-stack clinical platform (Node.js, React, Next.js, TypeScript) with Google Gemini for generative diagnosis assistance. Processes structured and unstructured medical data. Live at atlas-clinical.vercel.app.
+			2. LeanGate: Code Review Inside the Agent Loop (2026) - MCP server and agent hooks that review AI-generated code while it is written (Claude Code, Codex, Cursor). Three-tier confidence routing on NVIDIA Nemotron, decision cache (repeat verification 1.45s at $0), duplicate search on django from 848ms to 16.5ms, benchmarked on Zulip. About 240 tests.
 
-			3. Medical Multi-Agent Framework (Sept-Dec 2024) - Fine-tuned Phi 3.5 Mini via Unsloth, 92% alignment with healthcare expertise requirements. Python, PyTorch, LangChain.
+			3. ATLAS: Adaptive Triage and Local Advisory System (2025, M.S. Capstone, atlas-clinical.vercel.app) - Offline-first clinical decision support: Gemini 2.5 Flash online, local RAG offline (~180ms). 80% WHO protocol alignment across 90 scenarios, with failures decomposed by type. Next.js 14 PWA.
 
-			4. MENTOR Email Generator (Jul-Aug 2024) - React tool for students to craft cold emails to professors, 50+ professor database, 87% adoption rate.
+			4. Job Monitor (2026) - Polls Greenhouse, Lever, and Ashby daily via GitHub Actions and alerts on new postings over Slack and Telegram. Tracking 364 roles across 29 companies. Zero dependencies.
 
-			5. Multimodal Video Ad Classifier (Jun 2024) - Analyzed 150 video ads, 81.43% agreement with human coders. F1=0.88 branding, F1=0.81 emotional intent. Python, TensorFlow, OpenCV.
+			5. Multi-Agent Diagnostic Evaluation Framework (2025) - Fine-tuned Phi 3.5 Mini (Unsloth, LoRA) in a LangChain pipeline, scored at 92% agreement against expert-established facts.
 
-			6. ML-based Glioma Classification (Feb-Apr 2024) - 99% accuracy on 862 patient records using k-NN and Naive Bayes. Python, scikit-learn, Pandas.
+			6. MENTOR Email Generator (2024) - Interactive React tool for students to write cold emails to professors (try it in the Projects section).
 
-			SKILLS (top): Python 95%, SQL 90%, FastAPI 90%, Machine Learning 90%, LangGraph/LangChain 87%, PostgreSQL 88%, Docker 85%, NLP 85%, React 82%, React Native 78%, TypeScript 78%, Node.js 75%, AWS 80%, GCP 80%.
+			Other work: Brand Perception Drift (study of how LLMs fabricate brand details), Cleanroom (self-writing scraper agent, 2nd place at a hackathon), Squat Coach (pose-based form scorer).
 
-			RESUME: Available for download in the Experience section of the portfolio.
-			CONTACT: shreyas.atneu@gmail.com | linkedin.com/in/shreyas-sreenivas-9452a9169 | github.com/lambdabypi
+			SKILLS: Agentic AI (LangGraph, LangChain, MCP, multi-model routing, RAG), evaluation and observability (OpenTelemetry), real-time voice (Twilio, Deepgram), Python, TypeScript, FastAPI, React, React Native, Next.js, AWS, GCP, Cloudflare Workers, Supabase, PostgreSQL, Redis, Docker.
+
+			RESUME: Available for download on the About page and in the Experience section.
+			CONTACT: shreyassreenivas324@gmail.com | linkedin.com/in/shreyassreenivas324 | github.com/lambdabypi
 
 			RESPONSE GUIDELINES:
 			- 2-4 sentences max, conversational and enthusiastic

@@ -1,7 +1,28 @@
 // src/context/PortfolioContext.js
-import { createContext, useState, useRef, useEffect, useContext } from 'react';
+import { createContext, useState, useRef, useEffect, useContext, useCallback } from 'react';
 import { track } from '@vercel/analytics';
 import geminiServiceInstance from '../services/GeminiService';
+import { getMotionCapability, LIQUID_EXIT_MS } from '../hooks/useMotionCapability';
+
+// Page sections, top to bottom. `label` is what the top nav shows.
+export const SECTIONS = [
+	{ id: 'intro', label: 'About' },
+	{ id: 'projects', label: 'Projects' },
+	{ id: 'experience', label: 'Experience' },
+	{ id: 'skills', label: 'Skills' },
+	{ id: 'outreach-builds', label: 'Outreach' },
+	{ id: 'vr-projects', label: 'VR' },
+	{ id: 'interests', label: 'Interests' },
+	{ id: 'contact', label: 'Contact' },
+];
+
+// Page scroll position that puts a section at the top (minus its scroll-margin for the
+// nav), from offsetTop so transforms on its ancestors don't skew it.
+const sectionTop = (el) => {
+	let y = 0;
+	for (let n = el; n; n = n.offsetParent) y += n.offsetTop;
+	return Math.max(0, y - (parseFloat(getComputedStyle(el).scrollMarginTop) || 0));
+};
 
 // Create context
 const PortfolioContext = createContext();
@@ -13,8 +34,7 @@ export const PortfolioProvider = ({ children }) => {
 	// Read initial section from URL hash (e.g. /#projects)
 	const getInitialSection = () => {
 		const hash = window.location.hash.replace('#', '');
-		const valid = ['intro', 'projects', 'vr-projects', 'skills', 'experience', 'interests', 'contact', 'outreach-builds'];
-		return valid.includes(hash) ? hash : 'intro';
+		return SECTIONS.some((s) => s.id === hash) ? hash : 'intro';
 	};
 
 	// Section state
@@ -57,20 +77,42 @@ export const PortfolioProvider = ({ children }) => {
 	const userScrolledRef = useRef(false);
 	const mousePosition = useRef({ x: 0, y: 0 });
 
-	// Handle section changes with animation
-	const changeSection = (section) => {
-		if (isAnimating || section === activeSection) return;
+	// Set by SectionStage while scene mode is on; returns a cleanup that unregisters it.
+	const stageNav = useRef(null);
+	const registerStageNav = useCallback((fn) => {
+		stageNav.current = fn;
+		return () => { if (stageNav.current === fn) stageNav.current = null; };
+	}, []);
 
-		setIsAnimating(true);
-		setTimeout(() => {
+	// Navigate to a section of the single-page layout. Short hops scroll smoothly. Long
+	// jumps on capable desktops happen under the liquid transition: it pours over the page,
+	// the page jumps while covered, then it drains away. Reduced motion jumps instantly.
+	const changeSection = (section) => {
+		// Scene mode (SectionStage) owns navigation, the URL and the active section.
+		if (stageNav.current) {
+			if (stageNav.current(section)) track('section_viewed', { section });
+			return;
+		}
+		const el = document.getElementById(section);
+		if (!el || isAnimating) return;
+		window.history.pushState(null, '', `#${section}`);
+		track('section_viewed', { section });
+
+		const { reduced, rich } = getMotionCapability();
+		const distance = Math.abs(sectionTop(el) - window.scrollY);
+		if (rich && distance > window.innerHeight * 1.5) {
+			setIsAnimating(true);
+			setTimeout(() => {
+				// Measured from layout, not getBoundingClientRect: the liquid's sag stretches
+				// <main> at this moment, which would overshoot by ~4% of the page height.
+				window.scrollTo({ top: sectionTop(el), behavior: 'instant' });
+				setActiveSection(section);
+				setIsAnimating(false);
+			}, LIQUID_EXIT_MS);
+		} else {
+			window.scrollTo({ top: sectionTop(el), behavior: reduced ? 'auto' : 'smooth' });
 			setActiveSection(section);
-			setSelectedProject(null);
-			setSelectedVRProject(null);
-			setIsAnimating(false);
-			// Update URL hash and track the section view
-			window.history.pushState(null, '', `#${section}`);
-			track('section_viewed', { section });
-		}, 800);
+		}
 	};
 
 	// Handle chat messages with dog personality
@@ -149,11 +191,19 @@ export const PortfolioProvider = ({ children }) => {
 		setContactForm({ name: '', email: '', message: '' });
 	};
 
+	// Scroll only the chat's own message list. (scrollIntoView would also scroll the page,
+	// which now scrolls, yanking the reader away from what they were reading.)
+	const scrollChatToEnd = () => {
+		const list = messagesContainerRef.current;
+		if (list) list.scrollTo({ top: list.scrollHeight, behavior: 'smooth' });
+	};
+
 	// Check if we should scroll to bottom when new messages arrive
 	useEffect(() => {
 		// If user hasn't scrolled up, scroll to bottom automatically
 		if (shouldScrollToBottom && messagesEndRef.current) {
-			messagesEndRef.current.scrollIntoView({ behavior: 'smooth' });
+			const list = messagesContainerRef.current;
+			if (list) list.scrollTo({ top: list.scrollHeight, behavior: 'smooth' });
 		} else if (!shouldScrollToBottom && !isTyping) {
 			// Show new message indicator
 			setShowNewMessageIndicator(true);
@@ -189,7 +239,7 @@ export const PortfolioProvider = ({ children }) => {
 	// Scroll to bottom manually
 	const scrollToBottom = () => {
 		if (messagesEndRef.current) {
-			messagesEndRef.current.scrollIntoView({ behavior: 'smooth' });
+			scrollChatToEnd();
 			setShouldScrollToBottom(true);
 			userScrolledRef.current = false;
 			setShowNewMessageIndicator(false);
@@ -231,12 +281,14 @@ export const PortfolioProvider = ({ children }) => {
 	const contextValue = {
 		// Section state
 		activeSection,
+		setActiveSection,
 		isAnimating,
 		selectedProject,
 		setSelectedProject,
 		selectedVRProject,
 		setSelectedVRProject,
 		changeSection,
+		registerStageNav,
 
 		// Chat state
 		showAssistant,

@@ -143,22 +143,22 @@ class GeminiService {
 
 		// Navigation responses
 		if (shouldNavigate) {
-			if (targetSection === 'projects') return { response: "Arf arf! *excited barking* 🐕 Shreyas has built some pawsome things - MiniQuest AI planner, ATLAS clinical platform, and more! *runs around excitedly* Taking you to his projects now! *happy bouncing*", mood: 'excited' };
+			if (targetSection === 'projects') return { response: "Arf arf! *excited barking* 🐕 Shreyas has built some pawsome things - MiniQuest, LeanGate, ATLAS, and more! *runs around excitedly* Taking you to his projects now! *happy bouncing*", mood: 'excited' };
 			if (targetSection === 'vr-projects') return { response: "*sniff sniff* 🐾 VR projects? Those are super cool! *tilts head* Shreyas creates amazing immersive experiences in Unity and mixed reality! I wish I could fetch sticks in VR! Let me show you! *playful barking*", mood: 'curious' };
 			if (targetSection === 'skills') return { response: "Woof! *sits like a good boy* 🏆 My human is SO skilled! *proud stance* Python at 95%, SQL at 90%, LangGraph, FastAPI - he's basically a superhero! Let me show you his full skills tree! *excited panting*", mood: 'proud' };
-			if (targetSection === 'experience') return { response: "*happy barking* 🐕 Shreyas has had amazing jobs! He's a Full-Stack AI Engineer at Vivytech and an AI/ML Engineer at Intelligent DataWorks! *tail wagging* His resume is in this section too! *spins with pride*", mood: 'proud' };
+			if (targetSection === 'experience') return { response: "*happy barking* 🐕 Shreyas has had amazing jobs! He's a Tech Lead at Community Dreams Foundation and was a Founding Engineer at Vivytech! *tail wagging* His resume is in this section too! *spins with pride*", mood: 'proud' };
 			if (targetSection === 'interests') return { response: "Woof woof! *playful bouncing* 🎾 Interests? I LOVE this topic! *spins excitedly* Shreyas is into VR, music, and travel - and of course, he has ME, his adorable dog assistant! *happy panting*", mood: 'playful' };
 			if (targetSection === 'contact') return { response: "Woof! *helpful panting* ✉️ Want to reach Shreyas? His contact section has email, LinkedIn, and GitHub! *tail wagging* He loves hearing from people - let me take you there! *happy bark*", mood: 'happy' };
 		}
 
 		// Resume / download
 		if (this.containsAny(lowerMsg, ['resume', 'cv', 'curriculum vitae'])) {
-			return { response: "*helpful tail wag* 📄 Shreyas's resume is in the Experience section - there's a download button right there! *excited bark* It covers Vivytech, Intelligent DataWorks, and Chipmonk! Taking you there now! *happy panting*", mood: 'happy' };
+			return { response: "*helpful tail wag* 📄 Shreyas's resume is in the Experience section - there's a download button right there! *excited bark* It covers Community Dreams Foundation, Vivytech, Intelligent DataWorks, and Chipmonk! Taking you there now! *happy panting*", mood: 'happy' };
 		}
 
 		// Contact
 		if (this.containsAny(lowerMsg, ['contact', 'email', 'reach', 'hire', 'get in touch'])) {
-			return { response: "Woof! *helpful panting* 📧 You can reach Shreyas at shreyas.atneu@gmail.com! *tail wagging* He's also on LinkedIn and GitHub. Want me to take you to his contact page? *helpful bark*", mood: 'happy' };
+			return { response: "Woof! *helpful panting* 📧 You can reach Shreyas at shreyassreenivas324@gmail.com! *tail wagging* He's also on LinkedIn and GitHub. Want me to take you to his contact page? *helpful bark*", mood: 'happy' };
 		}
 
 		// Tech-specific
@@ -175,7 +175,7 @@ class GeminiService {
 		}
 
 		if (this.containsAny(lowerMsg, ['atlas', 'clinical', 'medical diagnosis', 'healthcare platform'])) {
-			return { response: "*serious but excited* 🏥 ATLAS is Shreyas's clinical decision support platform! *proud panting* It uses Google Gemini for generative diagnosis assistance - basically a super-smart medical assistant! *tail wagging*", mood: 'proud' };
+			return { response: "*serious but excited* 🏥 ATLAS is Shreyas's clinical decision support platform! *proud panting* It works offline too, and scored 80% WHO protocol alignment across 90 clinical scenarios! *tail wagging*", mood: 'proud' };
 		}
 
 		if (this.containsAny(lowerMsg, ['medical framework', 'multi-agent', 'phi 3.5', 'fine-tun'])) {
@@ -195,7 +195,7 @@ class GeminiService {
 		}
 
 		if (this.containsAny(lowerMsg, ['who is shreyas', 'about shreyas', 'tell me about shreyas'])) {
-			return { response: "*sits attentively* 🐕 My incredible human Shreyas is a software engineer and AI builder finishing his MS at Northeastern! *proud tail wagging* He ships production apps, builds multi-agent LLM systems, and loves VR. I'm so proud to be his companion! *happy panting*", mood: 'proud' };
+			return { response: "*sits attentively* 🐕 My incredible human Shreyas is an AI/ML engineer who builds agentic systems, with an MS from Northeastern! *proud tail wagging* He ships production apps, builds multi-agent LLM systems, and loves VR. I'm so proud to be his companion! *happy panting*", mood: 'proud' };
 		}
 
 		// Default

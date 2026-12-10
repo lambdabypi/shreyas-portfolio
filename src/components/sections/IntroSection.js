@@ -2,16 +2,9 @@
 import { usePortfolio } from '../../context/PortfolioContext';
 import { GlassSocialButton } from '../ui/GlassComponents';
 import GlitchEffects from '../effects/GlitchText';
+import HeroPortrait from '../effects/HeroPortrait';
+import VenomTendrils from '../effects/VenomTendrils';
 import { GithubIcon, LinkedInIcon, MailIcon, DownloadIcon, ArrowRightIcon } from '../icons';
-
-const NAV_SECTIONS = [
-	{ section: 'projects', icon: '🚀', label: 'Projects', desc: 'Things I\'ve shipped' },
-	{ section: 'vr-projects', icon: '🥽', label: 'VR Projects', desc: 'Immersive builds' },
-	{ section: 'interests', icon: '❤️', label: 'Interests', desc: 'What I\'m into' },
-	{ section: 'skills', icon: '⚡', label: 'Skills', desc: 'My toolkit' },
-	{ section: 'experience', icon: '💼', label: 'Experience', desc: 'Where I\'ve worked' },
-	{ section: 'contact', icon: '✉️', label: 'Contact', desc: 'Say hello' },
-];
 
 const MINIQUEST_METRICS = [
 	{ label: 'Agents', value: '6' },
@@ -20,33 +13,22 @@ const MINIQUEST_METRICS = [
 ];
 
 const IntroSection = () => {
-	const { changeSection } = usePortfolio();
+	const { setSelectedProject, changeSection } = usePortfolio();
 
 	return (
-		<div className="w-full max-w-4xl mx-auto px-4 py-4 sm:py-6 overflow-x-hidden">
+		<div className="w-full max-w-4xl mx-auto px-4 py-4 sm:py-6 overflow-x-hidden md:overflow-x-visible">
 			{/* ── Top: Photo + Bio ─────────────────────────────────────────── */}
 			<div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 sm:gap-6 mb-4 sm:mb-6">
 				{/* Avatar */}
 				<div className="flex-shrink-0">
-					<div className="w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 p-[3px] shadow-lg glow-effect">
-						<img
-							src="/images/Intro/ShreyasSreenivasPhoto.jpeg"
-							alt="Shreyas Sreenivas"
-							className="w-full h-full rounded-full object-cover object-top"
-							onError={(e) => {
-								e.target.style.display = 'none';
-								e.target.parentElement.innerHTML =
-									'<div class="w-full h-full rounded-full flex items-center justify-center"><span class="text-5xl text-white font-bold">S</span></div>';
-							}}
-						/>
-					</div>
+					<HeroPortrait />
 				</div>
 
 				{/* Name + title + bio */}
 				<div className="text-center sm:text-left w-full min-w-0">
 					<GlitchEffects />
-					<p className="mt-3 text-white/60 text-sm leading-relaxed max-w-lg">
-						Software engineer and AI builder, finishing my MS at Northeastern.
+					<p className="mt-3 text-white/75 text-sm leading-relaxed max-w-lg">
+						Software engineer and AI builder with an MS from Northeastern.
 						I spend most of my time shipping production apps and pushing what's possible
 						with LLMs and multi-agent systems. Outside of code, I'm into VR, music,
 						and figuring out where to travel next.
@@ -60,28 +42,29 @@ const IntroSection = () => {
 						/>
 						<GlassSocialButton
 							icon={<LinkedInIcon className="w-5 h-5" />}
-							url="https://www.linkedin.com/in/shreyas-sreenivas-9452a9169/"
+							url="https://www.linkedin.com/in/shreyassreenivas324/"
 						/>
 						<GlassSocialButton
 							icon={<MailIcon className="w-5 h-5" />}
-							url="mailto:shreyas.atneu@gmail.com"
+							url="mailto:shreyassreenivas324@gmail.com"
 						/>
 						{/* Resume download */}
 						<a
 							href="/assets/resume/Shreyas_Sreenivas_Resume.pdf"
 							target="_blank"
 							rel="noopener noreferrer"
-							className="flex items-center gap-2 px-4 h-12 rounded-full bg-blue-500/20 hover:bg-blue-500/35 border border-blue-400/30 hover:border-blue-400/55 text-white/80 hover:text-white text-sm font-medium transition-all duration-200 hover:-translate-y-0.5 shadow-md"
+							className="relative flex items-center gap-2 px-4 h-12 rounded-full bg-blue-500/20 hover:bg-blue-500/35 border border-blue-400/30 hover:border-blue-400/55 text-white/80 hover:text-white text-sm font-medium transition-all duration-200 hover:-translate-y-0.5 shadow-md"
 						>
 							<DownloadIcon className="w-4 h-4" />
 							Resume
+							<VenomTendrils />
 						</a>
 					</div>
 				</div>
 			</div>
 
 			{/* ── MiniQuest featured card ──────────────────────────────────── */}
-			<div className="mb-4 rounded-xl border border-blue-500/25 bg-gradient-to-r from-blue-500/10 via-purple-500/8 to-blue-500/10 backdrop-blur-md p-4 relative overflow-hidden group">
+			<div className="rounded-xl border border-blue-500/25 bg-gradient-to-r from-blue-500/10 via-purple-500/8 to-blue-500/10 backdrop-blur-md p-4 relative overflow-hidden group">
 				{/* Subtle animated shimmer */}
 				<div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/[0.03] to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-in-out pointer-events-none" />
 
@@ -92,8 +75,8 @@ const IntroSection = () => {
 							Featured
 						</span>
 						<div className="min-w-0">
-							<p className="text-white font-semibold text-sm leading-tight truncate">MiniQuest: AI Adventure Planner</p>
-							<p className="text-white/45 text-xs mt-0.5 leading-snug">
+							<p className="text-white font-semibold text-sm leading-tight truncate">MiniQuest: Multi-Agent Adventure Generator</p>
+							<p className="text-white/60 text-xs mt-0.5 leading-snug">
 								6-agent LangGraph pipeline · real-time venue discovery · RAG personalization · live on GCP
 							</p>
 						</div>
@@ -112,7 +95,7 @@ const IntroSection = () => {
 						</div>
 
 						<button
-							onClick={() => changeSection('projects')}
+							onClick={() => { setSelectedProject('miniquest'); changeSection('projects'); }}
 							className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-500/25 hover:bg-blue-500/40 border border-blue-400/30 hover:border-blue-400/55 text-blue-200 hover:text-white text-xs font-medium transition-all duration-200 group/btn"
 						>
 							View
@@ -122,20 +105,6 @@ const IntroSection = () => {
 				</div>
 			</div>
 
-			{/* ── Section cards grid ───────────────────────────────────────── */}
-			<div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-				{NAV_SECTIONS.map(({ section, icon, label, desc }) => (
-					<button
-						key={section}
-						onClick={() => changeSection(section)}
-						className="group text-left p-3 sm:p-4 rounded-xl border border-white/10 bg-white/5 backdrop-blur-md hover:bg-white/10 hover:border-white/25 transition-all duration-200 hover:-translate-y-0.5"
-					>
-						<span className="text-xl sm:text-2xl mb-1 sm:mb-2 block">{icon}</span>
-						<span className="block text-white font-semibold text-sm">{label}</span>
-						<span className="block text-white/40 text-xs mt-0.5 group-hover:text-white/60 transition-colors">{desc}</span>
-					</button>
-				))}
-			</div>
 		</div>
 	);
 };

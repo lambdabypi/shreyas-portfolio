@@ -6,7 +6,10 @@ module.exports = {
     "./public/index.html"
   ],
   theme: {
-    extend: {},
+    extend: {
+      // Used by the section fade (`duration-800`), which matches changeSection's 800ms delay.
+      transitionDuration: { 800: '800ms' },
+    },
   },
   plugins: [],
 }

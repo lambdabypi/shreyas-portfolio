@@ -1,10 +1,10 @@
 // src/InteractivePortfolio.js
-import { useEffect } from 'react';
-import { PortfolioProvider, usePortfolio } from './context/PortfolioContext';
+import { useEffect, useRef } from 'react';
+import { PortfolioProvider, usePortfolio, SECTIONS } from './context/PortfolioContext';
 
 // Layout components
 import InteractiveBackground from './components/layout/InteractiveBackground';
-import { GlassNavigation } from './components/layout/GlassNavigation';
+import TopNav from './components/layout/TopNav';
 
 // Section components
 import IntroSection from './components/sections/IntroSection';
@@ -19,12 +19,95 @@ import OutreachBuildsSection from './components/sections/OutreachBuildsSection';
 // Chat components
 import { ChatButton, ChatAssistant } from './components/chat/ChatComponents';
 
-// Constellation Clicker Overlay
-import ConstellationClickerOverlay from './components/ConstellationClickerOverlay';
+// Command-line way around the site (Ctrl/Cmd+K)
+import Terminal from './components/terminal/Terminal';
+import { useScrollReveal } from './hooks/useScrollReveal';
+import { useMotionCapability } from './hooks/useMotionCapability';
+import SectionStage from './components/layout/SectionStage';
 
-// Main portfolio content
+// Motion effects (each renders nothing on touch / small screens / reduced motion)
+import LiquidTransition from './components/effects/LiquidTransition';
+import AsciiFido from './components/effects/AsciiFido';
+
+// Page sections in order (ids and nav labels live in PortfolioContext.SECTIONS)
+const SECTION_COMPONENTS = {
+	intro: IntroSection,
+	projects: ProjectsSection,
+	experience: ExperienceSection,
+	skills: SkillsSection,
+	'outreach-builds': OutreachBuildsSection,
+	'vr-projects': VRProjectsSection,
+	interests: InterestsSection,
+	contact: ContactSection,
+};
+
+const REVEAL_SKIP = ['intro'];
+
+// Phones, tablets, small windows and reduced motion: one ordinary scrolling page.
+const FlowPage = () => {
+	const { isAnimating, setActiveSection } = usePortfolio();
+	const contentRef = useRef(null);
+
+	// Scroll-spy: the section under a line 40% down the viewport is active; at the very
+	// bottom of the page the last section is (it may be too short to reach the line).
+	useEffect(() => {
+		let raf = 0;
+		const update = () => {
+			raf = 0;
+			const line = window.innerHeight * 0.4;
+			const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+			let current = SECTIONS[0].id;
+			if (atBottom) current = SECTIONS[SECTIONS.length - 1].id;
+			else {
+				for (const { id } of SECTIONS) {
+					const el = document.getElementById(id);
+					if (el && el.getBoundingClientRect().top <= line) current = id;
+				}
+			}
+			setActiveSection(current);
+		};
+		const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+		update();
+		window.addEventListener('scroll', onScroll, { passive: true });
+		window.addEventListener('resize', onScroll);
+		return () => {
+			cancelAnimationFrame(raf);
+			window.removeEventListener('scroll', onScroll);
+			window.removeEventListener('resize', onScroll);
+		};
+	}, [setActiveSection]);
+
+	// Sections rise into view as they are scrolled to (the hero is always shown).
+	useScrollReveal(contentRef, { skip: REVEAL_SKIP });
+
+	// Deep links (/#projects) land on their section.
+	useEffect(() => {
+		const id = window.location.hash.replace('#', '');
+		const el = id && document.getElementById(id);
+		if (el) requestAnimationFrame(() => el.scrollIntoView({ block: 'start' }));
+	}, []);
+
+	return (
+		<>
+			<LiquidTransition targetRef={contentRef} active={isAnimating} />
+			<main ref={contentRef} className="relative z-10 w-full flex flex-col items-center px-3 sm:px-4 pt-16 sm:pt-20 pb-24">
+				{SECTIONS.map(({ id }) => {
+					const Section = SECTION_COMPONENTS[id];
+					return (
+						<section key={id} id={id} className="w-full flex justify-center scroll-mt-16 sm:scroll-mt-20 py-6 sm:py-10">
+							<Section />
+						</section>
+					);
+				})}
+			</main>
+		</>
+	);
+};
+
 const PortfolioContent = () => {
-	const { activeSection, isAnimating, mousePosition } = usePortfolio();
+	const { mousePosition } = usePortfolio();
+	// Desktop with a mouse and motion allowed: sections are scenes that take over the screen.
+	const { rich } = useMotionCapability();
 
 	// Handle mouse move to update position in context
 	useEffect(() => {
@@ -39,52 +122,21 @@ const PortfolioContent = () => {
 		return () => window.removeEventListener('mousemove', handleMouseMove);
 	}, [mousePosition]);
 
-	// Determine which section to display
-	const renderActiveSection = () => {
-		switch (activeSection) {
-			case 'intro':
-				return <IntroSection />;
-			case 'projects':
-				return <ProjectsSection />;
-			case 'vr-projects':
-				return <VRProjectsSection />;
-			case 'interests': // Add the new case for interests section
-				return <InterestsSection />;
-			case 'skills':
-				return <SkillsSection />;
-			case 'experience':
-				return <ExperienceSection />;
-			case 'contact':
-				return <ContactSection />;
-			case 'outreach-builds':
-				return <OutreachBuildsSection />;
-			default:
-				return <IntroSection />;
-		}
-	};
-
 	return (
-		<div className="relative min-h-screen overflow-hidden font-sans text-gray-800">
+		<div className="relative min-h-screen overflow-x-clip font-sans text-gray-800">
 			{/* Interactive Background */}
 			<InteractiveBackground />
 
-			{/* Constellation Clicker Overlay */}
-			<ConstellationClickerOverlay />
+			<TopNav />
 
-			{/* Container */}
-			<div className="relative z-10 flex flex-col items-center justify-center min-h-screen">
-				{/* Main content area */}
-				<div className={`transition-opacity duration-800 w-full flex flex-col items-center px-3 sm:px-4 pb-20 sm:pb-24 ${isAnimating ? 'opacity-0' : 'opacity-100'}`}>
-					{renderActiveSection()}
-				</div>
+			{rich ? <SectionStage components={SECTION_COMPONENTS} /> : <FlowPage />}
 
-				{/* Navigation */}
-				<GlassNavigation />
+			<AsciiFido />
+			<Terminal />
 
-				{/* Chat components */}
-				<ChatButton />
-				<ChatAssistant />
-			</div>
+			{/* Chat components */}
+			<ChatButton />
+			<ChatAssistant />
 		</div>
 	);
 };

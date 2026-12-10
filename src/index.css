@@ -635,26 +635,94 @@ code {
   z-index: 100;
 }
 
-/* Interactive Background Styles */
-.interactive-background {
+/* Page backdrop: deep navy with a still aurora wash (stars are drawn on a canvas above it) */
+.sky-base {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: #000000;
-  z-index: -2;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 120% 60% at 50% 115%, rgba(30, 27, 75, 0.55), transparent 60%),
+    linear-gradient(180deg, #03040a 0%, #060818 55%, #070a1d 100%);
 }
 
-.glass-background {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: radial-gradient(circle at center, rgba(59, 130, 246, 0.1), rgba(109, 40, 217, 0.05));
-  z-index: -1;
-  animation: pulse 10s infinite alternate;
+.sky-aurora {
+  position: absolute;
+  width: 70vmax;
+  height: 70vmax;
+  border-radius: 50%;
+  opacity: 0.5;
+}
+
+.sky-aurora-a {
+  top: -30vmax;
+  left: -18vmax;
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.22), transparent 62%);
+}
+
+.sky-aurora-b {
+  top: -10vmax;
+  right: -28vmax;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.2), transparent 62%);
+}
+
+.sky-aurora-c {
+  bottom: -40vmax;
+  left: 20vmax;
+  background: radial-gradient(circle, rgba(20, 184, 166, 0.12), transparent 60%);
+}
+
+/* Scene mode (SectionStage) */
+.stage-scene {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+}
+
+.stage-scene::-webkit-scrollbar { width: 8px; }
+.stage-scene::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.16); border-radius: 8px; }
+
+/* The light that leads a scene wipe */
+.stage-edge {
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #60a5fa 20%, #c4b5fd 50%, #a855f7 80%, transparent);
+  box-shadow: 0 0 18px 3px rgba(139, 92, 246, 0.55), 0 0 60px 10px rgba(59, 130, 246, 0.25);
+}
+
+.stage-hint {
+  animation: stage-hint-in 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes stage-hint-in {
+  from { opacity: 0; transform: translate(-50%, 10px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+/* Scroll reveal: blocks wait hidden until useScrollReveal animates them in */
+[data-reveal="pending"] {
+  opacity: 0;
+}
+
+@media print {
+  [data-reveal] { opacity: 1 !important; }
+}
+
+/* Terminal (Ctrl/Cmd+K): a quick drop-in */
+.terminal-backdrop {
+  animation: terminal-fade 160ms ease-out;
+}
+
+.terminal-window {
+  animation: terminal-in 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes terminal-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes terminal-in {
+  from { opacity: 0; transform: translateY(-8px) scale(0.985); }
+  to { opacity: 1; transform: none; }
 }
 
 @keyframes pulse {
@@ -1132,5 +1200,23 @@ svg {
   50% {
     width: 20px;
     opacity: 1;
+  }
+}
+/* ── Motion effects ─────────────────────────────────────────────────────── */
+
+/* Project accordion: only flex-grow animates; open content has a fixed width. */
+.accordion-panel {
+  transition: flex-grow 550ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms ease;
+}
+
+/* Reduced motion: everything static. JS effects check the same query and don't mount. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

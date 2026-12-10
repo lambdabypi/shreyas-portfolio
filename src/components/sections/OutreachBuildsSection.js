@@ -1,6 +1,5 @@
 // src/components/sections/OutreachBuildsSection.js
 import { useState } from 'react';
-import { usePortfolio } from '../../context/PortfolioContext';
 import { GlassHeader } from '../ui/GlassComponents';
 import { ArrowLeftIcon } from '../icons';
 import outreachBuildsData from '../../data/outreachBuildsData';
@@ -147,7 +146,7 @@ const OutreachBuildCard = ({ build, onClick }) => {
 					{build.title}
 				</h3>
 				<p className={`text-xs font-medium mb-2.5 ${cfg.accent}`}>{build.tagline}</p>
-				<p className="text-white/50 text-sm mb-4 line-clamp-2">
+				<p className="text-white/65 text-sm mb-4 line-clamp-2">
 					{build.description}
 				</p>
 				<div className="flex flex-wrap gap-1.5">
@@ -157,7 +156,7 @@ const OutreachBuildCard = ({ build, onClick }) => {
 						</span>
 					))}
 					{build.tags.length > 3 && (
-						<span className="text-xs px-2 py-0.5 rounded-full border border-white/10 text-white/40">
+						<span className="text-xs px-2 py-0.5 rounded-full border border-white/10 text-white/55">
 							+{build.tags.length - 3}
 						</span>
 					)}
@@ -175,7 +174,7 @@ const OutreachBuildDetail = ({ build, onBack }) => {
 		<div className="w-full max-w-4xl bg-transparent backdrop-blur-lg rounded-lg shadow-lg flex flex-col border border-white/30">
 			<GlassHeader title="Outreach Build" />
 
-			<div className="p-6 overflow-y-auto max-h-[70vh] glass-scrollbar" style={{ maxHeight: 'min(70vh, 70dvh)' }}>
+			<div className="p-6">
 				<button
 					onClick={onBack}
 					className="mb-6 flex items-center text-blue-400 hover:text-white transition-colors glass-button px-3 py-1.5 rounded-lg"
@@ -248,9 +247,9 @@ const OutreachBuildDetail = ({ build, onBack }) => {
 						<h2 className={`text-2xl font-bold mb-1 ${cfg.accent}`}>
 							{build.title}
 						</h2>
-						<p className="text-white/50 text-sm mb-1">{build.tagline}</p>
+						<p className="text-white/65 text-sm mb-1">{build.tagline}</p>
 						<div className="text-blue-400 mb-4 font-medium text-sm">{build.period}</div>
-						<p className="text-white/60 mb-4 text-sm leading-relaxed">
+						<p className="text-white/75 mb-4 text-sm leading-relaxed">
 							{build.description}
 						</p>
 						<p className="text-white text-sm leading-relaxed">
@@ -265,27 +264,26 @@ const OutreachBuildDetail = ({ build, onBack }) => {
 
 // ── Section ───────────────────────────────────────────────────────────────────
 const OutreachBuildsSection = () => {
-	const { isAnimating } = usePortfolio();
 	const [selectedBuild, setSelectedBuild] = useState(null);
 
 	if (selectedBuild) {
 		const build = outreachBuildsData.find(b => b.id === selectedBuild);
 		return (
-			<div className={`transition-opacity duration-800 ${isAnimating ? 'opacity-0' : 'opacity-100'}`}>
+			<div className="w-full flex justify-center">
 				<OutreachBuildDetail build={build} onBack={() => setSelectedBuild(null)} />
 			</div>
 		);
 	}
 
 	return (
-		<div className={`transition-opacity duration-800 ${isAnimating ? 'opacity-0' : 'opacity-100'}`}>
+		<div className="w-full flex justify-center">
 			<div className="w-full max-w-4xl bg-transparent backdrop-blur-lg rounded-lg shadow-lg flex flex-col border border-white/30">
 				<GlassHeader
 					title="Outreach Builds"
 					subtitle="I treat job searching like an engineering problem. For each target company, I build a working prototype that mirrors their core product - then reach out directly to the founder or CTO. Each project lives in its own repo with a README written for that company's team."
 				/>
 
-				<div className="p-6 overflow-y-auto max-h-[70vh] glass-scrollbar" style={{ maxHeight: 'min(70vh, 70dvh)' }}>
+				<div className="p-6">
 					<div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
 						{outreachBuildsData.map((build) => (
 							<OutreachBuildCard

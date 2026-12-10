@@ -1,8 +1,10 @@
 // src/components/GlitchText.js
-import { useState, useEffect, useMemo, useCallback } from 'react';
+import { useState, useEffect, useRef } from 'react';
+import { useMotionCapability } from '../../hooks/useMotionCapability';
 
 // Enhanced GlitchText component that does character replacement
-const GlitchText = ({ text, glitchInterval = 4000, intensity = 'medium', className = '' }) => {
+const GlitchText = ({ text, intensity = 'medium', className = '' }) => {
+	const { reduced } = useMotionCapability();
 	const [displayText, setDisplayText] = useState(text);
 	const [isGlitching, setIsGlitching] = useState(false);
 	const [glitchIntensity, setGlitchIntensity] = useState(0.7);
@@ -10,69 +12,55 @@ const GlitchText = ({ text, glitchInterval = 4000, intensity = 'medium', classNa
 	// Characters to use in the glitch effect
 	const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()_+{}:"<>?|';
 
-	// Glitch effect
+	// Glitch once shortly after load, then only on hover, so the name reads cleanly.
+	const runGlitchRef = useRef(null);
 	useEffect(() => {
 		let glitchFrameInterval;
-		let normalInterval;
 		let initialDelay;
+		let running = false;
 
-		// Start with normal text
 		setDisplayText(text);
+		setIsGlitching(false);
+		if (reduced) { runGlitchRef.current = null; return undefined; } // reduced motion: static name
 
-		// Function to trigger a glitch session
-		const triggerGlitch = () => {
-			if (Math.random() < 0.8) { // 80% chance to glitch
-				setIsGlitching(true);
-				setGlitchIntensity(Math.random() * 0.5 + 0.5); // Random intensity between 0.5-1.0
-
-				// Glitch effect - rapidly change random characters
-				let glitchCount = 0;
-				const maxGlitches = Math.floor(Math.random() * 10) + 5; // 5-15 frames of glitching
-
-				glitchFrameInterval = setInterval(() => {
-					if (glitchCount > maxGlitches) {
-						clearInterval(glitchFrameInterval);
-						setDisplayText(text); // Reset back to normal text
-						setIsGlitching(false);
-
-						// Schedule next glitch
-						normalInterval = setTimeout(triggerGlitch, Math.random() * glitchInterval + (glitchInterval / 2));
-						return;
-					}
-
-					// Create glitched text by replacing random characters
-					const textArray = text.split('');
-
-					// The number of characters to glitch depends on intensity
-					const numGlitches = intensity === 'high'
-						? Math.floor(Math.random() * 4) + 3  // 3-7 chars
-						: intensity === 'medium'
-							? Math.floor(Math.random() * 3) + 1  // 1-4 chars
-							: Math.floor(Math.random() * 2) + 1; // 1-3 chars
-
-					for (let i = 0; i < numGlitches; i++) {
-						const position = Math.floor(Math.random() * textArray.length);
-						textArray[position] = characters.charAt(Math.floor(Math.random() * characters.length));
-					}
-
-					setDisplayText(textArray.join(''));
-					glitchCount++;
-				}, 80); // Duration of each glitch frame
-			} else {
-				// Schedule next attempt if we skipped this one
-				normalInterval = setTimeout(triggerGlitch, Math.random() * glitchInterval + 500);
-			}
+		const runGlitch = () => {
+			if (running) return;
+			running = true;
+			setIsGlitching(true);
+			setGlitchIntensity(Math.random() * 0.5 + 0.5);
+			let glitchCount = 0;
+			const maxGlitches = 6; // ~0.5s
+			glitchFrameInterval = setInterval(() => {
+				if (glitchCount > maxGlitches) {
+					clearInterval(glitchFrameInterval);
+					setDisplayText(text);
+					setIsGlitching(false);
+					running = false;
+					return;
+				}
+				const textArray = text.split('');
+				const numGlitches = intensity === 'high'
+					? Math.floor(Math.random() * 4) + 3
+					: intensity === 'medium'
+						? Math.floor(Math.random() * 3) + 1
+						: Math.floor(Math.random() * 2) + 1;
+				for (let i = 0; i < numGlitches; i++) {
+					const position = Math.floor(Math.random() * textArray.length);
+					textArray[position] = characters.charAt(Math.floor(Math.random() * characters.length));
+				}
+				setDisplayText(textArray.join(''));
+				glitchCount++;
+			}, 80);
 		};
-
-		// Start the cycle
-		initialDelay = setTimeout(triggerGlitch, Math.random() * 2000 + 1000);
+		runGlitchRef.current = runGlitch;
+		initialDelay = setTimeout(runGlitch, 1200);
 
 		return () => {
 			clearTimeout(initialDelay);
 			clearInterval(glitchFrameInterval);
-			clearTimeout(normalInterval);
+			runGlitchRef.current = null;
 		};
-	}, [text, glitchInterval, intensity, characters]);
+	}, [text, intensity, characters, reduced]);
 
 	// Determine visual glitch style based on whether we're glitching
 	const glitchStyle = isGlitching ? {
@@ -85,7 +73,7 @@ const GlitchText = ({ text, glitchInterval = 4000, intensity = 'medium', classNa
 	} : {};
 
 	return (
-		<span className={`relative inline-block ${className}`}>
+		<span className={`relative inline-block ${className}`} onMouseEnter={() => runGlitchRef.current && runGlitchRef.current()}>
 			{/* Main text with glitch effects */}
 			<span style={glitchStyle}>
 				{displayText}
@@ -128,161 +116,37 @@ const GlitchText = ({ text, glitchInterval = 4000, intensity = 'medium', classNa
 	);
 };
 
-// Component for job title glitch rotation
+// Job title rotation: a quick crossfade every few seconds (instant swap for reduced
+// motion). Kept calm on purpose; the title is one of the first things a recruiter reads.
+const JOB_TITLES = ['AI/ML Engineer', 'Agentic Systems Builder', 'Founding Engineer', 'Tech Lead'];
+const FADE_MS = 200;
+
 const GlitchJobTitle = () => {
-	const [currentTitleIndex, setCurrentTitleIndex] = useState(0);
-	const [titleGlitching, setTitleGlitching] = useState(false);
-	const [displayText, setDisplayText] = useState("");
+	const { reduced } = useMotionCapability();
+	const [index, setIndex] = useState(0);
+	const [visible, setVisible] = useState(true);
 
-	// Characters for the glitch effect
-	const glitchChars = useMemo(() => 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()_+{}:"<>?|', []);
-
-	// Job titles to cycle through - memoized to prevent recreation on each render
-	const jobTitles = useMemo(() => [
-		"Data Scientist",
-		"Machine Learning Engineer",
-		"Full-Stack AI Developer",
-		"Cloud Solutions Architect",
-		"NLP Specialist"
-	], []);
-
-	// Initialize with the first title
 	useEffect(() => {
-		setDisplayText(jobTitles[0]);
-	}, [jobTitles]);
-
-	// Helper function to create glitched text - wrapped in useCallback to prevent recreations
-	const createGlitchedText = useCallback((text, numGlitches) => {
-		const textArray = text.split('');
-		const positions = new Set();
-
-		// Generate unique random positions
-		while (positions.size < numGlitches && positions.size < text.length) {
-			positions.add(Math.floor(Math.random() * text.length));
-		}
-
-		// Replace characters at those positions
-		positions.forEach(pos => {
-			textArray[pos] = glitchChars.charAt(Math.floor(Math.random() * glitchChars.length));
-		});
-
-		return textArray.join('');
-	}, [glitchChars]);
-
-	// Effect for job title glitches and rotation
-	useEffect(() => {
-		// Cycle through job titles
-		const titleInterval = setInterval(() => {
-			setTitleGlitching(true);
-
-			// Start the glitch transition
-			let glitchSteps = 0;
-			const maxSteps = 10;
-			const glitchDuration = 100; // ms between glitch frames
-
-			const glitchInterval = setInterval(() => {
-				if (glitchSteps < maxSteps / 2) {
-					// First half: increasingly glitch the current title
-					const glitchText = createGlitchedText(
-						jobTitles[currentTitleIndex],
-						Math.ceil((glitchSteps / (maxSteps / 2)) * jobTitles[currentTitleIndex].length * 0.5)
-					);
-					setDisplayText(glitchText);
-				} else if (glitchSteps === Math.floor(maxSteps / 2)) {
-					// Midpoint: change to the next title index
-					const nextIndex = (currentTitleIndex + 1) % jobTitles.length;
-					setCurrentTitleIndex(nextIndex);
-
-					// Heavily glitch the new title
-					const glitchText = createGlitchedText(
-						jobTitles[nextIndex],
-						Math.ceil(jobTitles[nextIndex].length * 0.7)
-					);
-					setDisplayText(glitchText);
-				} else {
-					// Second half: gradually reduce glitching on the new title
-					const remaining = maxSteps - glitchSteps;
-					const glitchText = createGlitchedText(
-						jobTitles[currentTitleIndex],
-						Math.ceil((remaining / (maxSteps / 2)) * jobTitles[currentTitleIndex].length * 0.5)
-					);
-					setDisplayText(glitchText);
-				}
-
-				glitchSteps++;
-
-				// End the glitch effect
-				if (glitchSteps >= maxSteps) {
-					clearInterval(glitchInterval);
-					setDisplayText(jobTitles[currentTitleIndex]);
-					setTitleGlitching(false);
-				}
-			}, glitchDuration);
-
-		}, 4000); // Change every 4 seconds
-
-		return () => clearInterval(titleInterval);
-	}, [currentTitleIndex, jobTitles, createGlitchedText]);
+		let fadeTimer;
+		const id = setInterval(() => {
+			if (reduced) { setIndex((i) => (i + 1) % JOB_TITLES.length); return; }
+			setVisible(false);
+			fadeTimer = setTimeout(() => {
+				setIndex((i) => (i + 1) % JOB_TITLES.length);
+				setVisible(true);
+			}, FADE_MS);
+		}, 4000);
+		return () => { clearInterval(id); clearTimeout(fadeTimer); };
+	}, [reduced]);
 
 	return (
-		<div
-			className="text-base sm:text-xl text-blue-300 mb-4 sm:mb-8 font-medium relative"
-			style={{
-				minHeight: '1.75rem', // Prevent layout shift during transitions
-			}}
-		>
-			<div
-				style={{
-					position: 'relative',
-					display: 'inline-block',
-					transform: titleGlitching ?
-						`translate3d(${Math.random() * 8 - 4}px, ${Math.random() * 4 - 2}px, 0) skew(${Math.random() * 6 - 3}deg)`
-						: 'none',
-					textShadow: titleGlitching ?
-						`${Math.random() * 6 - 3}px ${Math.random() * 3 - 1.5}px 0 rgba(255,0,0,0.7),
-             ${Math.random() * -6 + 3}px ${Math.random() * -3 + 1.5}px 0 rgba(0,255,255,0.7)`
-						: 'none',
-					transition: titleGlitching ? 'none' : 'all 0.5s ease-out',
-				}}
+		<div className="text-base sm:text-xl text-blue-300 mb-4 sm:mb-8 font-medium" style={{ minHeight: '1.75rem' }}>
+			<span
+				className="inline-block transition-opacity ease-out"
+				style={{ opacity: visible ? 1 : 0, transitionDuration: `${FADE_MS}ms` }}
 			>
-				{displayText}
-			</div>
-
-			{/* Glitch layers */}
-			{titleGlitching && (
-				<>
-					<div
-						style={{
-							position: 'absolute',
-							top: 0,
-							left: 0,
-							right: 0,
-							color: 'rgba(255, 0, 255, 0.7)',
-							clipPath: `polygon(0 ${Math.random() * 50}%, 100% ${Math.random() * 50}%, 100% ${50 + Math.random() * 50}%, 0 ${50 + Math.random() * 50}%)`,
-							transform: `translate3d(${Math.random() * 8 - 4}px, ${Math.random() * 4 - 2}px, 0)`,
-							textShadow: '2px 0 rgb(255, 0, 0)',
-							mixBlendMode: 'screen',
-						}}
-					>
-						{displayText}
-					</div>
-					<div
-						style={{
-							position: 'absolute',
-							top: 0,
-							left: 0,
-							right: 0,
-							color: 'rgba(0, 255, 255, 0.7)',
-							clipPath: `polygon(0 ${Math.random() * 50}%, 100% ${Math.random() * 50}%, 100% ${50 + Math.random() * 50}%, 0 ${50 + Math.random() * 50}%)`,
-							transform: `translate3d(${Math.random() * -8 + 4}px, ${Math.random() * -4 + 2}px, 0)`,
-							textShadow: '-2px 0 rgb(0, 255, 0)',
-							mixBlendMode: 'screen',
-						}}
-					>
-						{displayText}
-					</div>
-				</>
-			)}
+				{JOB_TITLES[index]}
+			</span>
 		</div>
 	);
 };

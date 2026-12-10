@@ -1,9 +1,13 @@
 // src/components/sections/ProjectsSection.js
+import { useEffect, useRef, useState } from 'react';
 import { usePortfolio } from '../../context/PortfolioContext';
+import { useMotionCapability } from '../../hooks/useMotionCapability';
+import { useScrollToSectionOnChange } from '../../hooks/useScrollToSectionOnChange';
 import { GlassHeader, GlassCard } from '../ui/GlassComponents';
-import { ArrowLeftIcon } from '../icons';
+import { ArrowLeftIcon, ArrowRightIcon } from '../icons';
 import projectsData from '../../data/projectsData';
 import MentorEmailGenerator from '../projects/MentorEmailGenerator';
+import ExplodedPipeline from '../effects/ExplodedPipeline';
 
 // ── Per-project visual config ────────────────────────────────────────────────
 const PROJECT_CONFIG = {
@@ -31,13 +35,13 @@ const PROJECT_CONFIG = {
 		accent: 'text-blue-300',
 		badge: 'bg-blue-500/20 border-blue-400/40 text-blue-200',
 	},
-	'video-classifier': {
+	'leangate': {
 		gradient: 'from-orange-500/30 to-amber-500/20',
 		hoverGradient: 'group-hover:from-orange-500/45 group-hover:to-amber-500/35',
 		accent: 'text-orange-300',
 		badge: 'bg-orange-500/20 border-orange-400/40 text-orange-200',
 	},
-	'glioma-classification': {
+	'job-monitor': {
 		gradient: 'from-emerald-500/30 to-green-500/20',
 		hoverGradient: 'group-hover:from-emerald-500/45 group-hover:to-green-500/35',
 		accent: 'text-emerald-300',
@@ -205,79 +209,58 @@ const ProjectIcon = ({ id }) => {
 				</svg>
 			);
 
-		case 'video-classifier':
+		case 'leangate':
 			return (
 				<svg viewBox="0 0 64 64" className="w-16 h-16" fill="none">
-					<circle cx="32" cy="32" r="28" fill="url(#vid-bg)" opacity="0.15" />
-					{/* Film strip body */}
-					<rect x="10" y="18" width="44" height="28" rx="3" fill="url(#vid-strip)" opacity="0.85" />
-					{/* Sprocket holes left */}
-					<rect x="13" y="22" width="5" height="4" rx="1" fill="#0f172a" opacity="0.8" />
-					<rect x="13" y="29" width="5" height="4" rx="1" fill="#0f172a" opacity="0.8" />
-					<rect x="13" y="36" width="5" height="4" rx="1" fill="#0f172a" opacity="0.8" />
-					{/* Sprocket holes right */}
-					<rect x="46" y="22" width="5" height="4" rx="1" fill="#0f172a" opacity="0.8" />
-					<rect x="46" y="29" width="5" height="4" rx="1" fill="#0f172a" opacity="0.8" />
-					<rect x="46" y="36" width="5" height="4" rx="1" fill="#0f172a" opacity="0.8" />
-					{/* Eye / scan lens in center */}
-					<ellipse cx="32" cy="32" rx="10" ry="7" stroke="white" strokeWidth="1.5" opacity="0.8" />
-					<circle cx="32" cy="32" r="4" fill="url(#vid-eye)" opacity="0.9" />
-					<circle cx="33.5" cy="30.5" r="1.2" fill="white" opacity="0.7" />
-					{/* Scan lines */}
-					<line x1="22" y1="32" x2="21" y2="32" stroke="white" strokeWidth="1" opacity="0.5" />
-					<line x1="43" y1="32" x2="42" y2="32" stroke="white" strokeWidth="1" opacity="0.5" />
+					<circle cx="32" cy="32" r="28" fill="url(#lg-bg)" opacity="0.15" />
+					{/* Gate posts and bar */}
+					<rect x="13" y="16" width="5" height="34" rx="2" fill="url(#lg-post)" opacity="0.9" />
+					<rect x="46" y="16" width="5" height="34" rx="2" fill="url(#lg-post)" opacity="0.9" />
+					<rect x="18" y="22" width="28" height="4" rx="2" fill="#fbbf24" opacity="0.85" />
+					{/* Code brackets passing through */}
+					<path d="M27 32 L22 37 L27 42" stroke="#fde68a" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+					<path d="M37 32 L42 37 L37 42" stroke="#fde68a" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+					{/* Check mark */}
+					<circle cx="49" cy="13" r="6" fill="#f59e0b" opacity="0.9" />
+					<path d="M46.5 13 L48.5 15 L52 11" stroke="white" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
 					<defs>
-						<radialGradient id="vid-bg">
-							<stop offset="0%" stopColor="#ea580c" />
-							<stop offset="100%" stopColor="#d97706" />
+						<radialGradient id="lg-bg">
+							<stop offset="0%" stopColor="#f59e0b" />
+							<stop offset="100%" stopColor="#ea580c" />
 						</radialGradient>
-						<linearGradient id="vid-strip" x1="0%" y1="0%" x2="100%" y2="100%">
-							<stop offset="0%" stopColor="#f97316" />
-							<stop offset="100%" stopColor="#fb923c" />
-						</linearGradient>
-						<radialGradient id="vid-eye">
+						<linearGradient id="lg-post" x1="0%" y1="0%" x2="0%" y2="100%">
 							<stop offset="0%" stopColor="#fbbf24" />
 							<stop offset="100%" stopColor="#f97316" />
-						</radialGradient>
+						</linearGradient>
 					</defs>
 				</svg>
 			);
 
-		case 'glioma-classification':
+		case 'job-monitor':
 			return (
 				<svg viewBox="0 0 64 64" className="w-16 h-16" fill="none">
-					<circle cx="32" cy="32" r="28" fill="url(#gl-bg)" opacity="0.15" />
-					{/* DNA helix strand 1 */}
-					<path d="M24 8 C28 16 36 20 32 28 C28 36 20 40 24 48 C28 56 36 58 32 56"
-						stroke="url(#gl-s1)" strokeWidth="2.5" strokeLinecap="round" fill="none" opacity="0.9" />
-					{/* DNA helix strand 2 */}
-					<path d="M40 8 C36 16 28 20 32 28 C36 36 44 40 40 48 C36 56 28 58 32 56"
-						stroke="url(#gl-s2)" strokeWidth="2.5" strokeLinecap="round" fill="none" opacity="0.9" />
-					{/* Rungs */}
-					<line x1="26" y1="16" x2="38" y2="16" stroke="#6ee7b7" strokeWidth="1.5" opacity="0.7" />
-					<line x1="30" y1="24" x2="34" y2="24" stroke="#6ee7b7" strokeWidth="1.5" opacity="0.7" />
-					<line x1="26" y1="32" x2="38" y2="32" stroke="#6ee7b7" strokeWidth="1.5" opacity="0.7" />
-					<line x1="30" y1="40" x2="34" y2="40" stroke="#6ee7b7" strokeWidth="1.5" opacity="0.7" />
-					<line x1="26" y1="48" x2="38" y2="48" stroke="#6ee7b7" strokeWidth="1.5" opacity="0.7" />
-					{/* Node dots on rungs */}
-					<circle cx="26" cy="16" r="2" fill="#34d399" opacity="0.9" />
-					<circle cx="38" cy="16" r="2" fill="#10b981" opacity="0.9" />
-					<circle cx="26" cy="32" r="2" fill="#34d399" opacity="0.9" />
-					<circle cx="38" cy="32" r="2" fill="#10b981" opacity="0.9" />
-					<circle cx="26" cy="48" r="2" fill="#34d399" opacity="0.9" />
-					<circle cx="38" cy="48" r="2" fill="#10b981" opacity="0.9" />
+					<circle cx="32" cy="32" r="28" fill="url(#jm-bg)" opacity="0.15" />
+					{/* Radar rings */}
+					<circle cx="32" cy="34" r="20" stroke="#34d399" strokeWidth="1.2" opacity="0.35" />
+					<circle cx="32" cy="34" r="13" stroke="#34d399" strokeWidth="1.2" opacity="0.5" />
+					<circle cx="32" cy="34" r="6" stroke="#6ee7b7" strokeWidth="1.2" opacity="0.7" />
+					{/* Sweep */}
+					<path d="M32 34 L32 14 A20 20 0 0 1 49 24 Z" fill="url(#jm-sweep)" opacity="0.55" />
+					{/* New-posting blips */}
+					<circle cx="41" cy="22" r="2.5" fill="#a7f3d0" />
+					<circle cx="22" cy="40" r="2" fill="#34d399" opacity="0.8" />
+					{/* Alert badge */}
+					<circle cx="50" cy="12" r="6" fill="#10b981" opacity="0.9" />
+					<rect x="49" y="8.5" width="2" height="4.5" rx="1" fill="white" />
+					<circle cx="50" cy="15" r="1" fill="white" />
 					<defs>
-						<radialGradient id="gl-bg">
+						<radialGradient id="jm-bg">
 							<stop offset="0%" stopColor="#059669" />
 							<stop offset="100%" stopColor="#047857" />
 						</radialGradient>
-						<linearGradient id="gl-s1" x1="0%" y1="0%" x2="0%" y2="100%">
-							<stop offset="0%" stopColor="#6ee7b7" />
-							<stop offset="100%" stopColor="#059669" />
-						</linearGradient>
-						<linearGradient id="gl-s2" x1="0%" y1="0%" x2="0%" y2="100%">
-							<stop offset="0%" stopColor="#34d399" />
-							<stop offset="100%" stopColor="#10b981" />
+						<linearGradient id="jm-sweep" x1="0%" y1="100%" x2="100%" y2="0%">
+							<stop offset="0%" stopColor="#10b981" stopOpacity="0" />
+							<stop offset="100%" stopColor="#6ee7b7" />
 						</linearGradient>
 					</defs>
 				</svg>
@@ -338,7 +321,7 @@ const ProjectCard = ({ project, onClick }) => {
 				<h3 className={`text-lg font-bold mb-1.5 text-white ${cfg.accent} group-hover:text-opacity-100 transition-colors leading-snug`}>
 					{project.title}
 				</h3>
-				<p className="text-white/50 text-sm mb-4 line-clamp-2">
+				<p className="text-white/65 text-sm mb-4 line-clamp-2">
 					{project.description}
 				</p>
 				<div className="flex flex-wrap gap-1.5">
@@ -348,12 +331,108 @@ const ProjectCard = ({ project, onClick }) => {
 						</span>
 					))}
 					{project.tags.length > 3 && (
-						<span className="text-xs px-2 py-0.5 rounded-full border border-white/10 text-white/40">
+						<span className="text-xs px-2 py-0.5 rounded-full border border-white/10 text-white/55">
 							+{project.tags.length - 3}
 						</span>
 					)}
 				</div>
 			</div>
+		</div>
+	);
+};
+
+// ── Project accordion (desktop) ──────────────────────────────────────────────
+// One row of panels; the hovered/focused one stretches open and the rest squeeze to
+// vertical spines. The open content has a fixed width (measured per resize), so text
+// never re-wraps mid-animation: the panel just clips more or less of it.
+const OPEN_GROW = 6;
+
+const ProjectAccordion = ({ projects, onSelect }) => {
+	const [open, setOpen] = useState(0);
+	const rowRef = useRef(null);
+
+	useEffect(() => {
+		const row = rowRef.current;
+		if (!row) return undefined;
+		const ro = new ResizeObserver(([entry]) => {
+			const gaps = 8 * (projects.length - 1);
+			const unit = (entry.contentRect.width - gaps) / (projects.length - 1 + OPEN_GROW);
+			row.style.setProperty('--open-w', `${Math.floor(unit * OPEN_GROW)}px`);
+		});
+		ro.observe(row);
+		return () => ro.disconnect();
+	}, [projects.length]);
+
+	return (
+		<div ref={rowRef} className="flex gap-2 h-[26rem] w-[53rem] max-w-full" data-effect="accordion">
+			{projects.map((project, i) => {
+				const cfg = PROJECT_CONFIG[project.id] || defaultConfig;
+				const isOpen = i === open;
+				return (
+					<button
+						key={project.id}
+						type="button"
+						aria-expanded={isOpen}
+						onMouseEnter={() => setOpen(i)}
+						onFocus={() => setOpen(i)}
+						onClick={() => onSelect(project.id)}
+						className="accordion-panel relative min-w-0 overflow-hidden rounded-xl border border-white/15 hover:border-white/30 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400/70"
+						style={{ flexGrow: isOpen ? OPEN_GROW : 1 }}
+					>
+						<div className={`absolute inset-0 bg-gradient-to-br ${cfg.gradient}`} />
+						<div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/40 to-transparent" />
+
+						{/* Collapsed spine: vertical title */}
+						<div
+							className="absolute inset-0 flex flex-col items-center justify-between py-4 transition-opacity duration-300"
+							style={{ opacity: isOpen ? 0 : 1 }}
+							aria-hidden={isOpen}
+						>
+							<div className="scale-[0.55] -my-3 opacity-90"><ProjectIcon id={project.id} /></div>
+							<span
+								className={`text-sm font-semibold tracking-wide whitespace-nowrap ${cfg.accent}`}
+								style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)' }}
+							>
+								{project.title}
+							</span>
+						</div>
+
+						{/* Open content, fixed width so it never reflows while animating */}
+						<div
+							className="absolute inset-y-0 left-0 flex flex-col p-6 transition-opacity duration-300"
+							style={{ width: 'var(--open-w, 26rem)', opacity: isOpen ? 1 : 0, transitionDelay: isOpen ? '120ms' : '0ms' }}
+							aria-hidden={!isOpen}
+						>
+							<div className="flex items-start justify-between">
+								<div className="drop-shadow-xl origin-top-left scale-[1.6]"><ProjectIcon id={project.id} /></div>
+								<div className="flex flex-col items-end gap-1">
+									{project.interactive && (
+										<span className="bg-blue-500 text-white text-xs px-2 py-0.5 rounded-full font-medium">Interactive</span>
+									)}
+									{project.liveUrl && (
+										<span className="bg-emerald-500/80 text-white text-xs px-2 py-0.5 rounded-full font-medium flex items-center gap-1">
+											<span className="w-1.5 h-1.5 bg-white rounded-full animate-pulse inline-block" />
+											Live
+										</span>
+									)}
+								</div>
+							</div>
+							<div className="mt-auto">
+								<h3 className={`text-2xl font-bold mb-2 leading-tight ${cfg.accent}`}>{project.title}</h3>
+								<p className="text-white/75 text-sm leading-relaxed mb-4 line-clamp-4">{project.description}</p>
+								<div className="flex items-end justify-between gap-3">
+									<div className="flex flex-wrap gap-1.5">
+										{project.tags.map((tag, idx) => (
+											<span key={idx} className={`text-xs px-2 py-0.5 rounded-full border ${cfg.badge}`}>{tag}</span>
+										))}
+									</div>
+									<ArrowRightIcon className="w-5 h-5 flex-shrink-0 text-white/70" />
+								</div>
+							</div>
+						</div>
+					</button>
+				);
+			})}
 		</div>
 	);
 };
@@ -383,7 +462,7 @@ const ProjectDetail = ({ project, onBack }) => {
 		<div className="w-full max-w-4xl bg-transparent backdrop-blur-lg rounded-lg shadow-lg flex flex-col border border-white/30">
 			<GlassHeader title="Project Details" />
 
-			<div className="p-6 overflow-y-auto max-h-[70vh] glass-scrollbar" style={{ maxHeight: 'min(70vh, 70dvh)' }}>
+			<div className="p-6">
 				<button
 					onClick={onBack}
 					className="mb-6 flex items-center text-blue-400 hover:text-white transition-colors glass-button px-3 py-1.5 rounded-lg"
@@ -442,7 +521,7 @@ const ProjectDetail = ({ project, onBack }) => {
 							{project.title}
 						</h2>
 						<div className="text-blue-400 mb-3 font-medium text-sm">{project.period}</div>
-						<p className="text-white/60 mb-4 text-sm">
+						<p className="text-white/75 mb-4 text-sm">
 							{project.description}
 						</p>
 						<p className="text-white mb-6 text-sm leading-relaxed">
@@ -459,6 +538,8 @@ const ProjectDetail = ({ project, onBack }) => {
 						</div>
 					</div>
 				</div>
+
+				{project.id === 'miniquest' && <ExplodedPipeline />}
 			</div>
 		</div>
 	);
@@ -466,32 +547,38 @@ const ProjectDetail = ({ project, onBack }) => {
 
 // ── Section ───────────────────────────────────────────────────────────────────
 const ProjectsSection = () => {
-	const { selectedProject, setSelectedProject, isAnimating } = usePortfolio();
+	const { selectedProject, setSelectedProject } = usePortfolio();
+	useScrollToSectionOnChange('projects', selectedProject);
+	const { rich } = useMotionCapability();
 
 	if (selectedProject) {
 		const project = projectsData.find(p => p.id === selectedProject);
 		return (
-			<div className={`transition-opacity duration-800 ${isAnimating ? 'opacity-0' : 'opacity-100'}`}>
+			<div className="w-full flex justify-center">
 				<ProjectDetail project={project} onBack={() => setSelectedProject(null)} />
 			</div>
 		);
 	}
 
 	return (
-		<div className={`transition-opacity duration-800 ${isAnimating ? 'opacity-0' : 'opacity-100'}`}>
+		<div className="w-full flex justify-center">
 			<div className="w-full max-w-4xl bg-transparent backdrop-blur-lg rounded-lg shadow-lg flex flex-col border border-white/30">
 				<GlassHeader title="Projects" />
 
-				<div className="p-6 overflow-y-auto max-h-[70vh] glass-scrollbar" style={{ maxHeight: 'min(70vh, 70dvh)' }}>
-					<div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
-						{projectsData.map((project) => (
-							<ProjectCard
-								key={project.id}
-								project={project}
-								onClick={() => setSelectedProject(project.id)}
-							/>
-						))}
-					</div>
+				<div className="p-6">
+					{rich ? (
+						<ProjectAccordion projects={projectsData} onSelect={setSelectedProject} />
+					) : (
+						<div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
+							{projectsData.map((project) => (
+								<ProjectCard
+									key={project.id}
+									project={project}
+									onClick={() => setSelectedProject(project.id)}
+								/>
+							))}
+						</div>
+					)}
 				</div>
 			</div>
 		</div>

@@ -1,5 +1,4 @@
 // src/components/sections/ContactSection.js
-import { usePortfolio } from '../../context/PortfolioContext';
 import { GlassHeader } from '../ui/GlassComponents';
 import {
 	GithubIcon,
@@ -11,12 +10,12 @@ import {
 
 // --- Data ---
 
-const CONTACT_METHODS = [
+export const CONTACT_METHODS = [
 	{
 		icon: <MailIcon className="w-4 h-4" />,
 		label: 'Email',
-		value: 'shreyas.atneu@gmail.com',
-		href: 'mailto:shreyas.atneu@gmail.com',
+		value: 'shreyassreenivas324@gmail.com',
+		href: 'mailto:shreyassreenivas324@gmail.com',
 		gradient: 'from-rose-500 to-red-600',
 		bg: 'bg-rose-500/10',
 		border: 'border-rose-500/20',
@@ -25,8 +24,8 @@ const CONTACT_METHODS = [
 	{
 		icon: <LinkedInIcon className="w-4 h-4" />,
 		label: 'LinkedIn',
-		value: 'shreyas-sreenivas-9452a9169',
-		href: 'https://linkedin.com/in/shreyas-sreenivas-9452a9169/',
+		value: 'shreyassreenivas324',
+		href: 'https://www.linkedin.com/in/shreyassreenivas324/',
 		gradient: 'from-blue-500 to-blue-700',
 		bg: 'bg-blue-500/10',
 		border: 'border-blue-500/20',
@@ -55,7 +54,7 @@ const CONTACT_METHODS = [
 	{
 		icon: <MapPinIcon className="w-4 h-4" />,
 		label: 'Location',
-		value: 'Boston, MA · Open to Remote',
+		value: 'Jersey City, NJ · Open to Remote',
 		href: null,
 		gradient: 'from-amber-400 to-orange-500',
 		bg: 'bg-amber-500/10',
@@ -75,14 +74,14 @@ const SOCIAL_LINKS = [
 	{
 		label: 'LinkedIn',
 		icon: <LinkedInIcon className="w-4 h-4" />,
-		href: 'https://linkedin.com/in/shreyas-sreenivas-9452a9169/',
+		href: 'https://www.linkedin.com/in/shreyassreenivas324/',
 		gradient: 'from-blue-600 to-blue-800',
 		border: 'border-blue-500/30',
 	},
 	{
 		label: 'Email Me',
 		icon: <MailIcon className="w-4 h-4" />,
-		href: 'mailto:shreyas.atneu@gmail.com',
+		href: 'mailto:shreyassreenivas324@gmail.com',
 		gradient: 'from-rose-500 to-red-700',
 		border: 'border-rose-500/30',
 	},
@@ -99,7 +98,7 @@ const ContactCard = ({ method }) => {
 			<div className={`w-8 h-8 rounded-lg bg-gradient-to-br ${method.gradient} flex items-center justify-center text-white mb-3 shadow-md group-hover:scale-105 transition-transform duration-200`}>
 				{method.icon}
 			</div>
-			<p className="text-white/40 text-xs uppercase tracking-wider mb-1">{method.label}</p>
+			<p className="text-white/55 text-xs uppercase tracking-wider mb-1">{method.label}</p>
 			<p className={`${method.accent} text-sm font-medium truncate`}>{method.value}</p>
 		</div>
 	);
@@ -117,14 +116,13 @@ const ContactCard = ({ method }) => {
 // --- Main section ---
 
 const ContactSection = () => {
-	const { isAnimating } = usePortfolio();
 
 	return (
-		<div className={`transition-opacity duration-800 ${isAnimating ? 'opacity-0' : 'opacity-100'}`}>
+		<div className="w-full flex justify-center">
 			<div className="w-full max-w-4xl bg-transparent backdrop-blur-lg rounded-lg shadow-lg flex flex-col border border-white/30">
 				<GlassHeader title="Get In Touch" />
 
-				<div className="p-4 sm:p-6 overflow-y-auto max-h-[70vh] glass-scrollbar" style={{ maxHeight: 'min(70vh, 70dvh)' }}>
+				<div className="p-4 sm:p-6">
 					{/* Availability + intro */}
 					<div className="flex flex-col sm:flex-row sm:items-center gap-4 mb-6">
 						<div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 w-fit flex-shrink-0">
@@ -134,13 +132,13 @@ const ContactSection = () => {
 							</span>
 							<span className="text-emerald-400 text-xs font-semibold">Open to opportunities</span>
 						</div>
-						<p className="text-white/60 text-sm leading-relaxed">
+						<p className="text-white/75 text-sm leading-relaxed">
 							Always open to new projects, collaborations, or just a good conversation about AI and tech.
 						</p>
 					</div>
 
 					{/* Contact method cards */}
-					<p className="text-white/40 text-xs uppercase tracking-widest mb-3">Contact</p>
+					<p className="text-white/55 text-xs uppercase tracking-widest mb-3">Contact</p>
 					<div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-6">
 						{CONTACT_METHODS.map((method) => (
 							<ContactCard key={method.label} method={method} />
@@ -150,7 +148,7 @@ const ContactSection = () => {
 					<div className="border-t border-white/10 mb-5" />
 
 					{/* Social quick-links */}
-					<p className="text-white/40 text-xs uppercase tracking-widest mb-3">Connect</p>
+					<p className="text-white/55 text-xs uppercase tracking-widest mb-3">Connect</p>
 					<div className="flex flex-wrap gap-3">
 						{SOCIAL_LINKS.map((link) => (
 							<a

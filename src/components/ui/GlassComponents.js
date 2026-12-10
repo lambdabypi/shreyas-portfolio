@@ -1,6 +1,8 @@
 // src/components/ui/GlassComponents.js
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { ArrowRightIcon } from '../icons';
+import { useMotionCapability } from '../../hooks/useMotionCapability';
+import DitherHeader from '../effects/DitherHeader';
 
 // Glass Button Component with hover effects
 export const GlassButton = ({
@@ -79,12 +81,16 @@ export const GlassBadge = ({
 
 // Glass Header Component
 export const GlassHeader = ({ title, subtitle, className = "" }) => {
+	const { rich } = useMotionCapability();
+	const headingRef = useRef(null);
 	return (
-		<div className={`glass-header sticky top-0 z-10 ${className}`}>
+		<div className={`glass-header relative z-10 ${className}`}>
 			<div className="glass-header-inner p-2">
-				<h2 className="text-3xl font-bold text-center bg-gradient-to-r from-blue-400 via-indigo-500 to-purple-600 bg-clip-text text-transparent drop-shadow-sm">
+				<h2 ref={headingRef} className="text-3xl font-bold text-center bg-gradient-to-r from-blue-400 via-indigo-500 to-purple-600 bg-clip-text text-transparent drop-shadow-sm">
 					{title}
 				</h2>
+				{/* After the <h2> so its ref is attached before the effect's layout effect runs */}
+				{rich && <DitherHeader key={title} headingRef={headingRef} />}
 				{subtitle && (
 					<p className="text-center text-gray-300 mt-1">{subtitle}</p>
 				)}
