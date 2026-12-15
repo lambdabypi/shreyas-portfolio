@@ -159,6 +159,7 @@ const InteractiveBackground = () => {
 		};
 
 		const loop = (now) => {
+			if (document.documentElement.dataset.world) { raf = requestAnimationFrame(loop); return; } // hidden under the 3D world
 			const scrollNow = getPageScroll();
 			const scrolled = scrollNow !== lastScroll;
 			if (scrolled || shooting || !spotSettled() || now - lastDraw > TWINKLE_MS || (rich && now > nextShot)) {

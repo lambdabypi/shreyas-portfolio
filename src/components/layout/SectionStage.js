@@ -161,6 +161,7 @@ const SectionStage = ({ components }) => {
 	// Wheel: scroll inside the scene; at its edge, a fresh gesture that keeps pushing turns the page.
 	useEffect(() => {
 		const onWheel = (e) => {
+			if (document.documentElement.dataset.world) return; // the 3D world is open on top
 			if (e.ctrlKey || e.target.closest?.('[role="dialog"], .glass-chat')) return;
 			const scene = sceneEl(currentRef.current);
 			if (!scene) return;
@@ -210,6 +211,7 @@ const SectionStage = ({ components }) => {
 	// Keyboard: arrows / Page keys / Space scroll the scene, and turn the page at its edge.
 	useEffect(() => {
 		const onKey = (e) => {
+			if (document.documentElement.dataset.world) return;
 			if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
 			const t = e.target;
 			if (t.closest?.('input, textarea, select, [contenteditable="true"], [role="dialog"], .glass-chat')) return;

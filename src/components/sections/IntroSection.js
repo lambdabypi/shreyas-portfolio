@@ -13,7 +13,7 @@ const MINIQUEST_METRICS = [
 ];
 
 const IntroSection = () => {
-	const { setSelectedProject, changeSection } = usePortfolio();
+	const { setSelectedProject, changeSection, setWorldOpen } = usePortfolio();
 
 	return (
 		<div className="w-full max-w-4xl mx-auto px-4 py-4 sm:py-6 overflow-x-hidden md:overflow-x-visible">
@@ -59,6 +59,15 @@ const IntroSection = () => {
 							Resume
 							<VenomTendrils />
 						</a>
+						{/* The optional 3D world */}
+						<button
+							type="button"
+							onClick={() => setWorldOpen(true)}
+							className="flex items-center gap-2 px-4 h-12 rounded-full bg-violet-500/15 hover:bg-violet-500/30 border border-violet-300/30 hover:border-violet-300/55 text-white/80 hover:text-white text-sm font-medium transition-all duration-200 hover:-translate-y-0.5 shadow-md"
+						>
+							<span aria-hidden="true">◈</span>
+							Explore in 3D
+						</button>
 					</div>
 				</div>
 			</div>

@@ -41,6 +41,8 @@ export const PortfolioProvider = ({ children }) => {
 	const [activeSection, setActiveSection] = useState(getInitialSection);
 	const [isAnimating, setIsAnimating] = useState(false);
 	const [selectedProject, setSelectedProject] = useState(null);
+	// The optional 3D world ("Explore 3D"); /#world opens it directly
+	const [worldOpen, setWorldOpen] = useState(() => window.location.hash === '#world');
 	const [selectedVRProject, setSelectedVRProject] = useState(null);
 
 	// Chat assistant state
@@ -289,6 +291,8 @@ export const PortfolioProvider = ({ children }) => {
 		setSelectedVRProject,
 		changeSection,
 		registerStageNav,
+		worldOpen,
+		setWorldOpen,
 
 		// Chat state
 		showAssistant,

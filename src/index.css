@@ -706,6 +706,61 @@ code {
   [data-reveal] { opacity: 1 !important; }
 }
 
+/* 3D world: panels ease in once the camera is on its way; pointers sit above beacons */
+.world-panel {
+  animation: world-panel-in 520ms cubic-bezier(0.16, 1, 0.3, 1) 280ms backwards;
+}
+
+@keyframes world-panel-in {
+  from { opacity: 0; transform: translateX(16px); }
+  to { opacity: 1; transform: none; }
+}
+
+.world-welcome {
+  animation: world-welcome-in 600ms cubic-bezier(0.16, 1, 0.3, 1) 400ms backwards;
+}
+
+@keyframes world-welcome-in {
+  from { opacity: 0; transform: translate(-50%, 12px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+@media (max-width: 767px) {
+  .world-panel { animation-name: world-sheet-in; }
+}
+
+@keyframes world-sheet-in {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+
+.world-pointer {
+  will-change: transform;
+}
+
+/* Intro title: fades in over the rising camera, then gets out of the way (7s flight) */
+.world-title {
+  animation: world-title 6.2s ease-in-out 0.6s both;
+}
+
+@keyframes world-title {
+  0% { opacity: 0; transform: translateY(10px); letter-spacing: 0.02em; }
+  18%, 70% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateY(-8px); }
+}
+
+.world-sigil {
+  animation: world-sigil 6s linear infinite;
+}
+
+@keyframes world-sigil {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .world-sigil, .world-title { animation: none; }
+}
+
 /* Terminal (Ctrl/Cmd+K): a quick drop-in */
 .terminal-backdrop {
   animation: terminal-fade 160ms ease-out;

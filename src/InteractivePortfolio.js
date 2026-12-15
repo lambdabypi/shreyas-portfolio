@@ -1,5 +1,5 @@
 // src/InteractivePortfolio.js
-import { useEffect, useRef } from 'react';
+import { lazy, Suspense, useEffect, useRef } from 'react';
 import { PortfolioProvider, usePortfolio, SECTIONS } from './context/PortfolioContext';
 
 // Layout components
@@ -28,6 +28,9 @@ import SectionStage from './components/layout/SectionStage';
 // Motion effects (each renders nothing on touch / small screens / reduced motion)
 import LiquidTransition from './components/effects/LiquidTransition';
 import AsciiFido from './components/effects/AsciiFido';
+
+// The optional 3D world: its own chunk (with three.js), fetched only when opened
+const WorldExperience = lazy(() => import('./components/world/WorldExperience'));
 
 // Page sections in order (ids and nav labels live in PortfolioContext.SECTIONS)
 const SECTION_COMPONENTS = {
@@ -105,7 +108,7 @@ const FlowPage = () => {
 };
 
 const PortfolioContent = () => {
-	const { mousePosition } = usePortfolio();
+	const { mousePosition, worldOpen, setWorldOpen, setSelectedProject, changeSection, setShowAssistant } = usePortfolio();
 	// Desktop with a mouse and motion allowed: sections are scenes that take over the screen.
 	const { rich } = useMotionCapability();
 
@@ -122,6 +125,11 @@ const PortfolioContent = () => {
 		return () => window.removeEventListener('mousemove', handleMouseMove);
 	}, [mousePosition]);
 
+	const closeWorld = () => {
+		setWorldOpen(false);
+		if (window.location.hash === '#world') window.history.replaceState(null, '', window.location.pathname);
+	};
+
 	return (
 		<div className="relative min-h-screen overflow-x-clip font-sans text-gray-800">
 			{/* Interactive Background */}
@@ -137,6 +145,16 @@ const PortfolioContent = () => {
 			{/* Chat components */}
 			<ChatButton />
 			<ChatAssistant />
+
+			{worldOpen && (
+				<Suspense fallback={<div className="fixed inset-0 z-[60] bg-[#05060d]" />}>
+					<WorldExperience
+						onClose={closeWorld}
+						onOpenProject={(id) => { closeWorld(); setSelectedProject(id); setTimeout(() => changeSection('projects'), 60); }}
+						onAskFido={() => { closeWorld(); setShowAssistant(true); }}
+					/>
+				</Suspense>
+			)}
 		</div>
 	);
 };

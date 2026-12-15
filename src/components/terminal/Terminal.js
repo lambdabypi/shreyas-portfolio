@@ -89,6 +89,7 @@ const Terminal = () => {
 	// Ctrl/Cmd+K toggles; "/" opens when you're not typing somewhere else.
 	useEffect(() => {
 		const onKey = (e) => {
+			if (document.documentElement.dataset.world) return; // the 3D world is open on top
 			if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
 				e.preventDefault();
 				setOpen((o) => !o);

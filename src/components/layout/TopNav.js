@@ -9,7 +9,7 @@ import { DownloadIcon } from '../icons';
 const RESUME_URL = '/assets/resume/Shreyas_Sreenivas_Resume.pdf';
 
 const TopNav = () => {
-	const { activeSection, changeSection } = usePortfolio();
+	const { activeSection, changeSection, setWorldOpen } = usePortfolio();
 	const [menuOpen, setMenuOpen] = useState(false);
 
 	// Close the mobile menu on Escape.
@@ -62,6 +62,15 @@ const TopNav = () => {
 				</ul>
 
 				<div className="flex items-center gap-2">
+					<button
+						type="button"
+						onClick={() => setWorldOpen(true)}
+						aria-label="Explore in 3D"
+						className="hidden sm:flex items-center gap-1.5 px-3 h-9 rounded-full border border-violet-300/30 hover:border-violet-300/60 text-violet-100/90 hover:text-white text-sm font-medium transition-colors"
+					>
+						<span aria-hidden="true">◈</span>
+						Explore 3D
+					</button>
 					<a
 						href={RESUME_URL}
 						target="_blank"
@@ -86,6 +95,15 @@ const TopNav = () => {
 			{/* Mobile / tablet menu */}
 			{menuOpen && (
 				<ul id="mobile-menu" className="lg:hidden border-t border-white/10 px-4 py-2 grid grid-cols-2 gap-1">
+					<li className="col-span-2 sm:hidden">
+						<button
+							type="button"
+							onClick={() => { setMenuOpen(false); setWorldOpen(true); }}
+							className="w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-violet-100/90 hover:bg-white/5"
+						>
+							◈ Explore in 3D
+						</button>
+					</li>
 					{SECTIONS.map(({ id, label }) => (
 						<li key={id}>
 							<button
