@@ -11,7 +11,6 @@
     "@testing-library/user-event": "^13.5.0",
     "@vercel/analytics": "^2.0.1",
     "framer-motion": "^12.23.12",
-    "gh-pages": "^6.3.0",
     "lucide-react": "^0.540.0",
     "node-fetch": "^2.7.0",
     "react": "^19.1.1",
@@ -25,9 +24,7 @@
     "start": "react-scripts start",
     "build": "react-scripts build",
     "test": "react-scripts test",
-    "eject": "react-scripts eject",
-    "predeploy": "npm run build",
-    "deploy": "gh-pages -d build"
+    "eject": "react-scripts eject"
   },
   "eslintConfig": {
     "extends": [
